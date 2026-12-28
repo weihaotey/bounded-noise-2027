@@ -922,6 +922,63 @@ This subset is distributed under the same GUST Font License.
       .well-status {column-gap:.7em}
     }
 </style>
+<style>
+    .duff-link {display:inline-block;margin-top:.64rem;font-size:.97rem;color:var(--blue);text-underline-offset:.24em}
+    .duff-figure {min-width:0;align-self:center}
+    .duff-head,.duff-areas,.duff-areas>span {display:flex;align-items:center;justify-content:center}
+    .duff-head {gap:.4rem 1.6rem;flex-wrap:wrap;margin-bottom:.36rem}
+    .duff-head .view-pick {gap:1.05rem;font-size:1rem}
+    .duff-head .options {background:#d6e8ec;color:#234550}
+    .duff-head .options button {font-size:.92rem;min-height:2rem}
+    .duff-head .options button[aria-pressed=true] {background:#fff;color:var(--blue)}
+    #d-canvas {display:block;width:100%;height:auto}
+    .duff-areas {font-size:.93rem;gap:.45rem 1.1rem;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--muted);margin:.25rem auto .5rem}
+    .duff-areas>span {white-space:nowrap;gap:.38rem}
+    .duff-areas i {width:.9rem;height:.9rem;border:1px solid currentColor;border-radius:2px;display:inline-block}
+    .duff-areas b {font-weight:700}
+    .duff-red {color:#b91c38}
+    .duff-blue {color:#005c7b}
+    .prose .duff-red,.prose .duff-blue {font-weight:700}
+    .duff-red i {background:#f5b3bd}
+    .duff-blue i {background:repeating-linear-gradient(-45deg,#c3e1e9 0 3px,#88bbcc 3px 4px)}
+    .d-preset {font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .d-preset:hover {background:#d2e6eb}
+    .duff-controls {gap:.8rem}
+    .duff-controls label {font-size:1rem;white-space:nowrap;min-width:6.1rem;font-variant-numeric:tabular-nums;text-align:left}
+    .duff-controls label i {font-size:1.18em}
+    #d-index {width:38%;min-width:3rem;margin:0;height:2.35rem;accent-color:var(--blue);cursor:pointer}
+    #d-status {text-align:center;font-size:.96rem;color:#284e5b;line-height:1.45;min-height:2.9em;margin:.45rem auto 0;max-width:36rem;text-wrap:balance}
+    #d-close {position:sticky;float:right;top:1rem;display:grid;place-items:center;width:2.4rem;height:2.4rem;background:#eff6f7;border-radius:50%;margin:-.5rem -.7rem 0 0;z-index:2}
+    #d-close:hover {background:#deedf1}
+    #d-note .equations {font-size:clamp(1rem,3.9vw,1.2rem)}
+    #d-hero-link {color:var(--blue)}
+    @media(min-width:731px) and (max-width:1100px),(max-width:548px) {
+      .duff-head {column-gap:.78rem}
+      .duff-head .view-pick {font-size:.91rem;gap:.9rem}
+      .duff-head .options button {font-size:.87rem;padding:.2rem .52rem}
+      .duff-areas {font-size:.855rem;gap:.24rem .84rem}
+      .duff-areas>span:first-child {width:100%;font-size:.84rem}
+      .duff-areas>span {gap:.27rem}
+      .duff-controls {gap:.54rem}
+      .duff-controls label {font-size:.93rem;min-width:5.45rem}
+      #d-index {width:30%}
+      #d-status {font-size:.915rem}
+    }
+    @media(max-width:730px) {
+      .duff-figure {margin-top:1.55rem}
+      .duff-link {font-size:.93rem}
+      #d-canvas {width:105%;margin-left:-2.5%}
+    }
+    @media(max-width:420px) {
+      .duff-head {flex-direction:column}
+      .duff-controls {gap:.38rem}
+      .duff-areas {font-size:.82rem;column-gap:.52rem}
+      .duff-areas i {width:.7rem;height:.7rem}
+      #d-index {width:27%;min-width:2.9rem}
+      #d-status {min-height:4.35em}
+    }
+    @media print { .duff-controls,.duff-head,.duff-link {display:none} }
+</style>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to workshop details</a>
@@ -1006,6 +1063,7 @@ This subset is distributed under the same GUST Font License.
               <input type="range" min="0" max="2" step="0.01" value="1.2" id="magnitude">
               <button id="model-open" class="explain" aria-haspopup="dialog" type="button">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
             </div>
+            <a class="duff-link" href="#duffing">Explore the invariant sets and dual repeller ↓</a>
           </figcaption>
         </figure>
         <dialog id="model-note" aria-labelledby="model-title">
@@ -1257,6 +1315,89 @@ This subset is distributed under the same GUST Font License.
               <h3>Paper and interactive model</h3>
               <p><a href="https://arxiv.org/pdf/2604.26713#page=21" target="_blank" rel="noopener noreferrer">Invariant Sets and Boundary Systems of Nonautonomous Differential Inclusions</a><br>K. Kourliouros, I. P. Longo and M. Rasmussen. Example 4.13 and Figure 1.</p>
               <p>This animation uses the model and default parameters from <a href="https://iacopolongo.github.io/boundary-engine/" target="_blank" rel="noopener noreferrer">Iacopo P. Longo’s Boundary Engine</a>. Select Example 4.13 there to explore other values.</p>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+    <section class="section feature tinted" id="duffing" aria-labelledby="duffing-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow"><span>Research showcase · Bounded forcing</span></p>
+          <h2 id="duffing-title">Can the two wells communicate?</h2>
+          <div class="prose">
+            <p>Start at rest at the bottom of a well. Where can the ball go if the force can vary in any way within the bound <i>ε</i>?</p>
+            <p>The <b class="duff-red">minimal invariant set</b> contains the positions and velocities reachable from the equilibrium, including their limits. The <b class="duff-blue">dual repeller</b> lies outside the basin of attraction. From a point in the white gap, every allowed forcing brings the motion towards the red set.</p>
+            <p>Compare <button type="button" class="text-action d-preset" data-e="0.08">0.08</button>, <button type="button" class="text-action d-preset" data-e="0.1115">0.1115</button> and <button type="button" class="text-action d-preset" data-e="0.112">0.112</button>. The red and blue boundaries approach each other. Then a single red region spans both wells. Try <button type="button" class="text-action d-preset" data-e="1.2">1.20</button> with <b>Random paths</b> to see crossings.</p>
+            <div class="paper-links">
+              <a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Homburg &amp; Young (2006)</a>
+              <a href="https://doi.org/10.1080/00207210500171620" target="_blank" rel="noopener noreferrer">McGehee &amp; Wiandt (2006)</a>
+            </div>
+          </div>
+        </div>
+        <figure class="duff-figure" aria-labelledby="duffing-title">
+          <div class="duff-head">
+            <div class="view-pick" role="group" aria-label="Duffing animation">
+              <button type="button" class="view-choice" aria-pressed="true" id="d-boundaries">Boundaries</button>
+              <button type="button" class="view-choice" aria-pressed="false" id="d-random">Random paths</button>
+            </div>
+            <div class="options" role="group" aria-label="Choose the starting well and its associated dual">
+              <button type="button" data-well="both" aria-pressed="true">Both wells</button>
+              <button type="button" data-well="left" aria-pressed="false">Left</button>
+              <button type="button" data-well="right" aria-pressed="false">Right</button>
+            </div>
+          </div>
+          <canvas id="d-canvas" width="1536" height="1032" role="img" aria-label="Numerical invariant regions in position and velocity for the forced Duffing oscillator"></canvas>
+          <figcaption>
+            <div class="duff-areas">
+              <span>Area in view</span>
+              <span class="duff-red"><i aria-hidden="true"></i><span id="d-m-label">Minimal sets</span> <b id="d-ma"></b></span>
+              <span class="duff-blue"><i aria-hidden="true"></i>Dual repeller <b id="d-ra"></b></span>
+            </div>
+            <div class="art-control duff-controls">
+              <button type="button" class="motion" id="d-run" aria-label="Pause boundary animation">
+                <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".7"/><rect x="9.4" y="3" width="2.6" height="10" rx=".7"/></svg>
+                <svg class="play" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4.5 2.9v10.2L13 8Z"/></svg>
+              </button>
+              <label for="d-index"><i>ε</i> = <output id="d-e" for="d-index">0.08</output></label>
+              <input id="d-index" type="range" min="0" max="12" value="0" step="1" aria-label="Force bound, 13 computed values" aria-valuetext="0.08">
+              <button type="button" id="d-open" class="explain" aria-haspopup="dialog">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
+            </div>
+            <p id="d-status" aria-live="polite"></p>
+          </figcaption>
+        </figure>
+        <dialog id="d-note" aria-labelledby="d-heading">
+          <div class="math-inner">
+            <button type="button" class="d-close" id="d-close" aria-label="Close Duffing boundary model"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+            <p class="eyebrow">Duffing oscillator · Continuous time</p>
+            <h2 id="d-heading">Following the boundaries</h2>
+            <p id="d-summary" class="params"></p>
+            <p>The force acts only on the acceleration. To compute the sets we allow every measurable force with |<i>u</i>(<i>t</i>)| ≤ <i>ε</i>. The two unforced stable equilibria are (−1, 0) and (1, 0).</p>
+            <div class="equations"><i>x&#x307;</i> = <i>v</i> &nbsp; &nbsp; <i>v&#x307;</i> = <i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i> + <i>u</i></div>
+            <h3>Which set is the dual of which?</h3>
+            <p>At small bounds, <b>Both wells</b> selects the union <i>M</i> of two minimal invariant sets. Select <b>Left</b> or <b>Right</b> to study just one. In that case, the opposite well also belongs to the dual repeller.</p>
+            <p>The basin <i>B</i>(<i>M</i>) consists of states whose entire reachable set approaches <i>M</i>. The dual repeller <i>M</i><sup>*</sup> is the complement of this open basin, including its boundary. A point in blue can have a trajectory that avoids capture. A random trajectory from that point may still enter the basin.</p>
+            <p>The red area is the area of the selected set or union. The blue area counts only the part of the dual repeller in the displayed window. Its outer frame is a plotting limit. The axes expand for <i>ε</i> ≥ 0.50.</p>
+            <h3>The boundary differential equation</h3>
+            <p>Let <i>p</i> = (<i>p</i><sub>x</sub>, <i>p</i><sub>v</sub>) be a nonzero normal covector. It points out of the red set or into the blue set. Maximising the normal velocity gives the Hamiltonian</p>
+            <div class="equations"><i>H</i> = <i>p</i><sub>x</sub><i>v</i> + <i>p</i><sub>v</sub>(<i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i>) + <i>ε</i>|<i>p</i><sub>v</sub>|.</div>
+            <p>On a regular stationary boundary, <i>H</i> = 0. We integrate the state equations together with the adjoint equations</p>
+            <div class="equations"><i>p&#x307;</i><sub>x</sub> = (3<i>x</i><sup>2</sup> − 1)<i>p</i><sub>v</sub><br><i>p&#x307;</i><sub>v</sub> = −<i>p</i><sub>x</sub> + 0.23<i>p</i><sub>v</sub><br><i>u</i> = <i>ε</i> sgn(<i>p</i><sub>v</sub>) &nbsp; for <i>p</i><sub>v</sub> ≠ 0.</div>
+            <p>At a transverse zero of <i>p</i><sub>v</sub>, the force switches sign. Writing the unit normal as (cos <i>θ</i>, sin <i>θ</i>) gives the equation used here.</p>
+            <div class="equations"><i>θ&#x307;</i> = (1 − 3<i>x</i><sup>2</sup>) sin<sup>2</sup> <i>θ</i> − cos<sup>2</sup> <i>θ</i><br>+ 0.23 sin <i>θ</i> cos <i>θ</i></div>
+            <h3>Finding the closed regions</h3>
+            <p>We start at a right turn (<i>r</i>, 0), follow −<i>ε</i> to the left turn, then +<i>ε</i> to the next right turn <i>P</i><sub>ε</sub>(<i>r</i>). A fixed point closes the orbit. The inner cycle bounds a minimal region. When a second, unstable cycle surrounds it, we trace that cycle backwards to obtain the basin boundary.</p>
+            <p>For the presets from 0.08 to 0.11, the left basin has a corner. We integrate the two stable branches of the saddle for <i>u</i> = +<i>ε</i> backwards, switching force at the left turn on one branch. We stop at their first meeting. The right basin follows by the symmetry (<i>x</i>, <i>v</i>) ↦ (−<i>x</i>, −<i>v</i>).</p>
+            <p>Solving <i>P</i><sub>ε</sub>(<i>r</i>) = <i>r</i> and <i>P</i>′<sub>ε</sub>(<i>r</i>) = 1 gives a numerical fold near <i>ε</i> = 0.111699. At the larger bounds shown, a single extremal cycle surrounds both wells. These are numerical approximations. The fold calculation alone does not prove a global escape threshold.</p>
+            <p>For each of the 13 bounds, we computed the turning points, travel times and intersections by numerical shooting. The page integrates the boundary equations on each smooth arc by fourth-order Runge–Kutta with steps at most 0.001. The moving arrows show normals and travel at a visual pace along the curves.</p>
+            <h3>Random paths</h3>
+            <p>The 96 trajectories use the same reflected noise samples as the <a href="#experiment-title" id="d-hero-link">opening simulation</a>, starting at rest in the selected well or split equally between the wells. Each run lasts 20 time units. The shaded areas come from the boundary equations. A finite sample may explore only a fraction of them.</p>
+            <div class="reading footnote">
+              <h3>Related papers</h3>
+              <p><a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Hard bifurcations in dynamical systems with bounded random perturbations</a><br>A. J. Homburg and T. Young (2006). Bounded noise and changes in stationary supports.</p>
+              <p><a href="https://doi.org/10.1080/00207210500171620" target="_blank" rel="noopener noreferrer">Conley decomposition for closed relations</a><br>R. P. McGehee and T. Wiandt (2006), §10. Attraction basins and dual repellers.</p>
+              <p><a href="https://arxiv.org/pdf/1105.5018#page=6" target="_blank" rel="noopener noreferrer">Topological bifurcations of minimal invariant sets for set-valued dynamical systems</a><br>J. S. W. Lamb, M. Rasmussen and C. S. Rodrigues (2015), §4. Duality for set-valued dynamics.</p>
+              <p><a href="https://doi.org/10.1016/j.jappmathmech.2007.12.001" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a><br>A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007), §§3–4. Extremal trajectories for escape from a well.</p>
             </div>
           </div>
         </dialog>
@@ -1783,14 +1924,14 @@ function noisePaths(draw){
 
 // Condition on one fixed driver per trial. Only the driver uses sqrt(dt).
 // Integrate the ODE using RK4 with linear interpolation of the sampled force.
-function simulate(eps,paths){
+function simulate(eps,paths,initial=()=>start){
  const acc=(x,v,u)=>x-x*x*x-drag*v+u;
  const curves=[],switches=new Uint8Array(steps+1);
  let mx=0,mv=0,total=0,roundTrips=0;
  for(let j=0;j<N;j++){
   const xs=new Float64Array(steps+1),vs=new Float64Array(steps+1);
   const noise=paths[j];
-  let x=start,v=0,side=0,count=0;
+  let x=initial(j),v=0,side=0,count=0;
   for(let i=0;i<=steps;i++){
    xs[i]=x;vs[i]=v;
    mx=Math.max(mx,Math.abs(x));mv=Math.max(mv,Math.abs(v));
@@ -2005,6 +2146,281 @@ if(reduce.addEventListener)reduce.addEventListener("change",()=>{if(reduce.match
 if('IntersectionObserver'in window)new IntersectionObserver(([item])=>{visible=item.isIntersecting;sync()}).observe(plot);
 paint();sync();
 if(document.fonts)document.fonts.ready.then(paint);
+
+// Phase plane for the minimal invariant sets and their dual repeller.
+(()=>{
+// Extremal equations for scalar, acceleration-only forcing. Each entry stores
+// [epsilon, inner shooting data, basin shooting data or null, area M, area B].
+// The shooting equations are described in the model note. The trajectories
+// themselves are integrated here, including their unit normal (cos a, sin a).
+const shots=[[0.08,[-0.600154710261732,2.402823600573031,2.518885129969552],[-0.08052208968285365,13.39927166195295,3.8748495999140125,12.661678444361392],0.4727828870823445,1.7758834558423462],[0.09,[-0.5238404364441946,2.484675842566916,2.640491894956527],[-0.0907473108590795,13.42689057440201,3.686547327394754,12.103133251324923],0.6172379904359324,1.5798566445757913],[0.1,[-0.4281682183920215,2.616009548339156,2.8447611419591157],[-0.10103125788101083,13.458288323942398,3.576353748559258,11.39039537297678],0.798335658811128,1.4073117955954613],[0.105,[-0.36503926711340184,2.724656315283223,3.026740331689341],[-0.10619769224610526,13.475457773331586,3.534696512488851,10.771989316007609],0.9123519531744048,1.3275810257342109],[0.11,[-0.2701028725260227,2.9332284032645246,3.429092824776905],[-0.11138179176436695,13.493639602442276,3.498903170546417,8.701993358752363],1.0667431339929083,1.2515451313766999],[0.111,[-0.23657722092915412,3.0241987154636907,3.6387863324999],[-0.1245877584444467,3.433825432038226,5.70950133592721],1.114325720372016,1.234519466975417],[0.1115,[-0.20914951015562525,3.1074410787315268,3.860077416426585],[-0.14906735715836472,3.325935461070067,4.729103532061273],1.149835407810731,1.2145626463606605],[0.11168,[-0.18786783023668063,3.178504072187407,4.081804731042061],[-0.16936640976045353,3.2456336487752004,4.333797832385746],1.1749844510968288,1.1949435543920284],[0.112,[1.4151390245476065,7.720684944020549,7.720684944020549],null,2.7564429796398455,null],[0.18,[1.5312255190618236,4.250129843294905,4.250129843294905],null,4.793400736868252,null],[0.5,[2.1057287846843407,2.1637116541649344,2.1637116541649344],null,18.31068317514915,null],[1.2,[3.0498985690199203,1.3257354773586472,1.3257354773586472],null,63.6500511079176,null],[2.0,[3.8618131413347045,1.01148747039788,1.01148747039788],null,134.32392301103343,null]];
+function extremals(row,cap=.001){
+ const [e,inner,outer]=row, gamma=.23;
+ const g=x=>x-x*x*x;
+ // On a smooth extremal arc u is fixed by sign(p_v). End each arc exactly
+ // at its precomputed switch or intersection, including reverse-time arcs.
+ function branch(initial,arcs) {
+   let y=initial;
+   const points=[y];
+   for(const [duration,sign] of arcs){
+     const n=Math.ceil(Math.abs(duration)/cap), h=duration/n;
+     function rhs([x,v,a]){
+       const c=Math.cos(a),s=Math.sin(a);
+       return [v,g(x)-gamma*v+sign*e,(1-3*x*x)*s*s-c*c+gamma*s*c];
+     }
+     const add=(q,k,h)=>[q[0]+h*k[0],q[1]+h*k[1],q[2]+h*k[2]];
+     for(let i=0;i<n;i++){
+       const a=rhs(y),b=rhs(add(y,a,h/2)),c=rhs(add(y,b,h/2)),d=rhs(add(y,c,h));
+       y=y.map((z,j)=>z+h*(a[j]+2*b[j]+2*c[j]+d[j])/6);
+       points.push(y);
+     }
+   }
+   return points;
+ }
+ function cycle([r,tm,tp],reverse){
+   // The right turn has normal (1,0). Trace stable cycles forward and
+   // unstable cycles backward, so the branches select the correct force.
+   return branch([r,0,0],reverse?[[-tp,1],[-tm,-1]]:[[tm,-1],[tp,1]]);
+ }
+ const minimum=cycle(inner,false),basin=[];
+ if(outer&&outer.length===3)basin.push(cycle(outer,true));
+ if(outer&&outer.length===4){
+   // Left basin. Two stable branches of the shifted saddle run backwards
+   // to one corner. The second branch has v<0 but p_v>0.
+   const [s,ta,tb,tc]=outer,delta=1e-6;
+   const lambda=(-gamma-Math.sqrt(gamma*gamma+4*(1-3*s*s)))/2;
+   const angle=Math.atan2(1,-lambda);
+   const start=d=>[s+d,lambda*d,angle];
+   const long=branch(start(-delta),[[-ta,1],[-tb,-1]]);
+   const short=branch(start(delta),[[-tc,1]]);
+   long.unshift([s,0,angle]);short.unshift([s,0,angle]);
+   basin.push(long,short);
+ }
+ return {minimum,basin};
+}
+const canvas=el('d-canvas'),D=canvas.getContext('2d'),panel=el('d-note');
+const base=document.createElement('canvas'),B=base.getContext('2d');
+base.width=canvas.width;base.height=canvas.height;
+const index=el('d-index'),run=el('d-run'),choices=Array.from(document.querySelectorAll('[data-well]'));
+const red='#c92540',blue='#00688b',ink='#284959';
+const oxD=394,oyD=244,hw=340,hh=224;
+let selected='both',mode='boundary',sceneData,previous=-1,cloud=null,cloudNoise=null;
+let playing=!reduce.matches,visibleHere=false,fraction=.28,tick=0,handle=0;
+const labelE=e=>e.toFixed(Math.max(2,(String(e).split('.')[1]||'').length));
+const point=(x,v)=>[oxD+sceneData.sx*x,oyD-sceneData.sy*v];
+const axisLabel=v=>String(v).replace('-','−');
+const emit=(ctx,p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])};
+function makeArc(curve,flip){
+ // Sample uniformly in displayed arc length to reveal both slow and fast arcs.
+ let L=0,last=null;
+ const list=[];
+ for(const [x,v,a] of curve){
+   const [X,Y]=point(flip*x,flip*v);
+   if(last){
+     const ds=Math.hypot(X-last[0],Y-last[1]);
+     if(ds<.16)continue;
+     L+=ds;
+   }
+   // A normal transforms by the inverse transpose of the display scaling.
+   const phi=Math.atan2(-flip*Math.sin(a)/sceneData.sy,flip*Math.cos(a)/sceneData.sx);
+   last=[X,Y,phi,L];list.push(last);
+ }
+ return {list,L};
+}
+function path2D(arcs,closed=true){
+ const line=new Path2D();
+ let first=true;
+ function push(p){if(first)line.moveTo(p[0],p[1]);else line.lineTo(p[0],p[1]);first=false}
+ arcs.forEach(({list},j)=>{
+   if(j===0)list.forEach(push);
+   else for(let k=list.length-1;k>=0;k--)push(list[k]);
+ });
+ if(closed)line.closePath();
+ return line;
+}
+function setGeometry(){
+ const [e,inner,outer,areaA,areaB]=shots[+index.value];
+ const [X,V,dx,dv]=e<=.18?[1.65,1.12,.5,.5]:e<=.5?[2.35,2.8,1,1]:e<=1.2?[3.4,6.5,1,2]:[4.3,11,2,5];
+ const mirror=selected==='both'?[1,-1]:[selected==='left'?1:-1];
+ if(previous!==+index.value){previous=+index.value;sceneData=extremals(shots[previous])}
+ Object.assign(sceneData,{e,outer,X,V,dx,dv,sx:hw/X,sy:hh/V,loops:[],dual:[]});
+ for(const f of outer?mirror:[1]){
+   sceneData.loops.push([makeArc(sceneData.minimum,f)]);
+   if(outer)sceneData.dual.push(sceneData.basin.map(c=>makeArc(c,f)));
+ }
+ const nm=sceneData.loops.length;
+ const areaM=nm*areaA,areaR=outer?4*X*V-nm*areaB:0;
+ const formatted=z=>z===0?'0':z.toFixed(3);
+ el('d-e').textContent=labelE(e);
+ index.setAttribute('aria-valuetext',labelE(e));
+ el('d-m-label').textContent=nm===2?'Minimal sets':'Minimal set';
+ el('d-ma').textContent=formatted(areaM);
+ el('d-ra').textContent=formatted(areaR);
+ const range='x ∈ [−'+X+', '+X+'], v ∈ [−'+V+', '+V+']';
+ el('d-summary').textContent='ε = '+labelE(e)+'   ·   '+range;
+ canvas.setAttribute('aria-label','Duffing phase plane, '+range+'. Force bound '+labelE(e)+'. '+(nm===2?'Two minimal regions':'One minimal region')+' in red, area '+formatted(areaM)+'. '+(outer?'The dual repeller is shaded blue with area '+formatted(areaR)+' in this window.':'No separate dual repeller is visible.'));
+ cloud=null;drawPlate();
+}
+function drawPlate(){
+ const {e,X,V,dx,dv,sx,sy,loops,dual}=sceneData;
+ const x0=oxD-hw,y0=oyD-hh,w=2*hw,h=2*hh;
+ B.setTransform(2,0,0,2,0,0);B.clearRect(0,0,768,516);
+ B.fillStyle='#fffefb';B.fillRect(x0,y0,w,h);
+ const dualPaths=dual.map(c=>path2D(c)), redPaths=loops.map(c=>path2D(c));
+ if(dual.length){
+   const R=new Path2D();R.rect(x0,y0,w,h);
+   for(const p of dualPaths)R.addPath(p);
+   B.save();B.clip(R,'evenodd');
+   B.fillStyle='#c9e4ed';B.fillRect(x0,y0,w,h);
+   B.beginPath();
+   for(let x=x0-h;x<x0+w;x+=11)emit(B,[x,y0+h],[x+h,y0]);
+   B.strokeStyle='#5896ac42';B.lineWidth=1.1;B.stroke();B.restore();
+ }
+ for(const p of redPaths){
+   B.fillStyle='#f7b9c2';B.fill(p);
+ }
+ B.textAlign='center';B.textBaseline='middle';
+ const compact=canvas.getBoundingClientRect().width<410;
+ B.font=(compact?'24px':'20px')+' Lato,Arial,sans-serif';B.fillStyle=ink;
+ B.beginPath();
+ for(let i=-Math.floor(X/dx);i<=Math.floor(X/dx);i++){
+   const xx=oxD+i*dx*sx;
+   if(i)emit(B,[xx,y0],[xx,y0+h]);
+   if(!compact||e>.18||i%2===0)B.fillText(axisLabel(i*dx),xx,y0+h+24);
+ }
+ B.textAlign='right';
+ for(let i=-Math.floor(V/dv);i<=Math.floor(V/dv);i++){
+   const yy=oyD-i*dv*sy;
+   if(i)emit(B,[x0,yy],[x0+w,yy]);
+   if(!compact||e>.18||i%2===0)B.fillText(axisLabel(i*dv),x0-9,yy);
+ }
+ B.lineWidth=.95;B.strokeStyle='#41627330';B.stroke();
+ B.beginPath();emit(B,[oxD,y0],[oxD,y0+h]);emit(B,[x0,oyD],[x0+w,oyD]);
+ B.strokeStyle='#476a7985';B.lineWidth=1.25;B.stroke();
+ B.strokeStyle='#83a7b1';B.lineWidth=1;B.strokeRect(x0,y0,w,h);
+ B.font='italic 27px Lato,Arial,sans-serif';B.textAlign='center';B.fillStyle=ink;
+ B.fillText('v',21,15);B.fillText('x',750,489);
+ B.lineJoin='round';
+ B.strokeStyle=blue;B.lineWidth=e>=.111?3.0:2.7;
+ for(const d of dualPaths)B.stroke(d);
+ B.strokeStyle=red;B.lineWidth=e>=.111&&dual.length?1.9:2.6;
+ for(const a of redPaths)B.stroke(a);
+ for(const i of [-1,1]){
+   const [x,y]=point(i,0);
+   B.beginPath();B.arc(x,y,5.6,0,2*Math.PI);B.fillStyle='white';B.fill();B.strokeStyle=ink;B.lineWidth=2;B.stroke();
+ }
+}
+function arcPoint(arc,t){
+ const arr=arc.list,s=t*arc.L;
+ let a=0,b=arr.length-1;
+ while(b>a+1){let m=(a+b)>>1;if(arr[m][3]<s)a=m;else b=m}
+ const A=arr[a],C=arr[b],u=(s-A[3])/(C[3]-A[3]);
+ const da=Math.atan2(Math.sin(C[2]-A[2]),Math.cos(C[2]-A[2]));
+ return [A[0]+u*(C[0]-A[0]),A[1]+u*(C[1]-A[1]),A[2]+u*da];
+}
+function normal(arc,p,col){
+ const [x,y,angle]=arcPoint(arc,p);
+ D.save();D.translate(x,y);D.rotate(angle);D.lineCap='round';D.lineJoin='round';
+ D.beginPath();D.moveTo(1,0);D.lineTo(29,0);D.moveTo(21,-5);D.lineTo(29,0);D.lineTo(21,5);
+ D.strokeStyle='#ffffffed';D.lineWidth=6.3;D.stroke();D.strokeStyle=col;D.lineWidth=3.1;D.stroke();
+ D.beginPath();D.arc(0,0,5.4,0,2*Math.PI);D.fillStyle=col;D.fill();D.strokeStyle='#fff';D.lineWidth=2;D.stroke();D.restore();
+}
+function showCloud(){
+ if(!cloud||cloudNoise!==paths){
+   cloudNoise=paths;
+   cloud=simulate(sceneData.e,paths,j=>selected==='left'?-1:selected==='right'?1:j<N/2?-1:1);
+ }
+ const i=Math.round(Math.min(1,fraction*1.07)*steps);
+ D.save();
+ D.beginPath();D.rect(oxD-hw,oyD-hh,hw*2,hh*2);D.clip();
+ for(const {xs,vs} of cloud.curves){
+   const c=xs[0]<0?'#9c1233':'#004f70';
+   D.beginPath();
+   for(let k=Math.max(0,i-65);k<=i;k+=2)D.lineTo(...point(xs[k],vs[k]));
+   const z=point(xs[i],vs[i]);
+   D.lineTo(...z);D.lineWidth=1.4;D.strokeStyle=c+'43';D.stroke();
+   D.beginPath();D.arc(z[0],z[1],3.5,0,2*Math.PI);D.fillStyle=c;D.fill();
+   D.strokeStyle='#ffffffac';D.lineWidth=.85;D.stroke();
+ }
+ D.restore();
+}
+function draw(){
+ D.setTransform(1,0,0,1,0,0);D.clearRect(0,0,canvas.width,canvas.height);D.drawImage(base,0,0);
+ D.setTransform(2,0,0,2,0,0);
+ if(mode==='random'){showCloud();return}
+ for(const [arc] of sceneData.loops)normal(arc,fraction,red);
+ for(const arcs of sceneData.dual){
+   for(const arc of arcs)normal(arc,arcs.length===1?(fraction+.19)%1:Math.min(1,fraction*1.12),blue);
+ }
+}
+function caption(){
+ const {e,outer}=sceneData;
+ const together=selected==='both';
+ const message=!outer?'One minimal region spans both wells. No separate dual repeller appears.':
+    !together?'The opposite well belongs to the blue dual repeller.':
+    e>=.111?'Two boundaries nearly coincide around each well.':
+    'Each well has its own minimal set. Blue shows the dual of their union.';
+ el('d-status').textContent=message+' '+(mode==='random'?'96 paths start at rest '+(together?'in the two wells.':'in the '+selected+' well.'):'Arrows show the boundary normals.');
+}
+function loop(now){
+ handle=0;
+ if(!tick)tick=now;
+ if(now-tick>=32){
+   fraction=(fraction+Math.min(now-tick,125)/(mode==='random'?14000:10500))%1;tick=now;draw();
+ }
+ handle=requestAnimationFrame(loop);
+}
+function schedule(){
+ if(handle)cancelAnimationFrame(handle);
+ handle=0;tick=0;
+ const action=(playing?'Pause ':'Play ')+(mode==='random'?'random paths':'boundary animation');
+ run.setAttribute('aria-label',action);run.title=action;
+ run.querySelector('.play').toggleAttribute('hidden',playing);
+ run.querySelector('.pause').toggleAttribute('hidden',!playing);
+ if(playing&&visibleHere&&!document.hidden&&!panel.open)handle=requestAnimationFrame(loop);
+}
+function refresh(){
+ setGeometry();caption();draw();
+}
+function setMode(m){
+ mode=m;
+ el('d-boundaries').setAttribute('aria-pressed',String(m==='boundary'));
+ el('d-random').setAttribute('aria-pressed',String(m==='random'));
+ fraction=m==='random'?(playing?0:.79):.28;
+ caption();draw();schedule();
+}
+index.oninput=refresh;
+for(const b of document.querySelectorAll('.d-preset'))b.onclick=()=>{
+ index.value=shots.findIndex(r=>r[0]===+b.dataset.e);
+ refresh();
+ if(+b.dataset.e===1.2)setMode('random');
+ if(canvas.getBoundingClientRect().bottom>innerHeight)canvas.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
+};
+for(const b of choices)b.onclick=()=>{
+ selected=b.dataset.well;
+ for(const c of choices)c.setAttribute('aria-pressed',String(c===b));
+ refresh();
+};
+run.onclick=()=>{playing=!playing;schedule()};
+el('d-boundaries').onclick=()=>setMode('boundary');
+el('d-random').onclick=()=>setMode('random');
+el('d-open').onclick=()=>{panel.showModal();panel.scrollTop=0;schedule()};
+el('d-close').onclick=()=>panel.close();
+el('d-hero-link').onclick=()=>panel.close();
+panel.addEventListener('click',ev=>{if(ev.target===panel)panel.close()});
+panel.addEventListener('close',schedule);
+document.addEventListener('visibilitychange',schedule);
+if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(reduce.matches){playing=false;schedule()}});
+if('IntersectionObserver' in window)new IntersectionObserver(([item])=>{
+  visibleHere=item.isIntersecting;
+  if(visibleHere)draw();
+  schedule();
+}).observe(canvas);else visibleHere=true;
+if('ResizeObserver' in window)new ResizeObserver(()=>{drawPlate();draw()}).observe(canvas);
+refresh();schedule();
+if(document.fonts)document.fonts.ready.then(()=>{drawPlate();draw()});
+
+})();
 
 })();
 </script>
