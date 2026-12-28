@@ -398,6 +398,9 @@
   </style>
 <style>
     .ensemble {align-self:center;min-width:0;padding:2.65rem 0 2.1rem;text-align:center}
+    .well-status {font-size:.86rem;color:#435a83;margin:.36rem 0 0;font-variant-numeric:tabular-nums;line-height:1.4}
+    .well-status span:first-child {margin:0 .25rem}
+    #well-count {color:#1b44bc;font-weight:500}
     #experiment-title {font-family:var(--sans);font-size:clamp(1rem,1.3vw,1.3rem);font-weight:500;letter-spacing:-.03em;color:#273f6d}
     #ensemble-plot {display:block;width:108%;height:auto;margin:.3rem -4% 0}
     .ensemble-controls {display:flex;gap:.65rem;align-items:center;justify-content:center;line-height:1.2;color:#314468;font-size:.92rem;white-space:nowrap}
@@ -534,13 +537,14 @@
         </div>
         <figure class="ensemble" aria-labelledby="experiment-title">
           <h2 id="experiment-title">One starting point, 96 trajectories</h2>
-          <canvas width="1500" height="1104" id="ensemble-plot" role="img" aria-label="The same initial state evolves under 96 bounded force histories. The phase portrait above and the double-well potential below show the same trajectories."></canvas>
+          <p class="well-status">Highlighted path <span aria-hidden="true">·</span> <span id="well-count">0 well switches</span></p>
+          <canvas width="1500" height="1104" id="ensemble-plot" role="img" aria-label="The 96 paths start together. Follow the ringed point in both views as it moves between the two wells. Above are position and velocity. Below is position on the double-well potential with a compressed vertical scale."></canvas>
           <figcaption>
             <div class="ensemble-controls">
               <button id="osc-play" class="motion" type="button" aria-label="Pause animation"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".7"/><rect x="9.4" y="3" width="2.6" height="10" rx=".7"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4.5 2.9v10.2L13 8Z"/></svg></button>
               <button id="osc-replay" class="motion" type="button" aria-label="Restart from the shared initial state" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.1 8.1 0 1 1 1 7M4 4v6h6" style="fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round"/></svg></button>
-              <label for="magnitude">Force bound <output for="magnitude" id="bound-value">0.18</output></label>
-              <input type="range" min="0" max="0.25" step="0.01" value="0.18" id="magnitude">
+              <label for="magnitude">Force bound <output for="magnitude" id="bound-value">1.20</output></label>
+              <input type="range" min="0" max="2" step="0.01" value="1.2" id="magnitude">
               <button id="model-open" class="explain" aria-haspopup="dialog" type="button">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
             </div>
           </figcaption>
@@ -550,11 +554,14 @@
             <button id="model-close" aria-label="Close model" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
             <p class="eyebrow">Bounded forcing</p>
             <h2 id="model-title">Which well?</h2>
-            <p>Imagine a ball resting just to the right of the ridge between two wells. Without any pushes it rolls into the right well. How much can its motion change if we allow a small push in either direction?</p>
+            <p>A ball starts at rest just to the right of the ridge between two wells. Without forcing, it rolls into the right well. How strong do the pushes need to be for the ball to cross the ridge and come back?</p>
             <div class="equations">ẍ + 0.23ẋ + <i>x</i>³ − <i>x</i> = <i>u</i>(<i>t</i>)<br>|<i>u</i>(<i>t</i>)| ≤ <i>ε</i></div>
             <p>All 96 trials start at <i>x</i> = 0.013 with velocity <i>v</i> = 0. Every 0.4 time units, each trial draws a force uniformly from [−<i>ε</i>, <i>ε</i>] and holds it constant until the next draw. The slider changes <i>ε</i> while keeping the same underlying random draws.</p>
-            <p>Above, each path traces position and velocity. The faint arrows show the unforced dynamics. Below, the dots mark the same positions on the potential <i>V</i>(<i>x</i>) = <i>x</i>⁴/4 − <i>x</i>²/2. The dashed lines connect two example trajectories across the views.</p>
-            <p>Try a force bound of 0, then 0.18. The bound limits the force at each instant. The trajectories can still end up in different wells. The paths show a finite sample over 20 time units.</p>
+            <p>Above, each path traces position and velocity. The faint arrows show the unforced dynamics. Below, the dots mark the same positions on the potential <i>V</i>(<i>x</i>) = <i>x</i>⁴/4 − <i>x</i>²/2 + 3/8. Adding 3/8 leaves the forces unchanged and makes the potential positive. A logarithmic scale keeps the ridge visible even for large excursions. The axes stay fixed throughout each run.</p>
+            <h3>Following one trajectory</h3>
+            <p>The white ring and dashed line identify the same trajectory in both plots. Try <i>ε</i> = 0.18, then 1.20 or 2.00. At 0.18 the highlighted path stays on the left after entering that well. At 1.20 it crosses to the right, comes back and repeats the trip.</p>
+            <p>We record a visit to the left well when <i>x</i> ≤ −0.9 and to the right well when <i>x</i> ≥ 0.9. After the first visit, the counter advances each time the trajectory reaches the opposite well. A return trip takes two switches.</p>
+            <p id="run-summary" class="footnote"></p>
           </div>
         </dialog>
 
@@ -1348,20 +1355,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 (()=>{
 "use strict";
-// Damped double-well oscillator: V(x)=x^4/4-x^2/2, dx/dt=v, dv/dt=-V'(x)-γv+u(t).
+// Damped double-well oscillator: V(x)=x^4/4-x^2/2+3/8, dx/dt=v, dv/dt=-V'(x)-γv+u(t).
 // Time step 1/60; u is constant for each interval of 0.4, no temporal rescaling.
-const dt=1/60,N=96,steps=1200,interval=24,drag=.23,start=.013;
+const dt=1/60,N=96,steps=1200,interval=24,drag=.23,start=.013,example=85;
+const ox=375,oy=192,coral='#df2336',royal='#1547d7',slate='#536890';
+const V=x=>x*x*(x*x-2)/4+3/8;
 function simulate(eps) {
  let state=928413;
  function draw(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
  const acc=(x,v,u)=>x-x*x*x-drag*v+u;
- const curves=[];
+ const curves=[],switches=new Uint8Array(steps+1);
+ let mx=0,mv=0,total=0,roundTrips=0;
  for(let j=0;j<N;j++){
-  const pts=[],forces=[];
-  let x=start,v=0,u=0;
+  const xs=new Float64Array(steps+1),vs=new Float64Array(steps+1);
+  let x=start,v=0,u=0,side=0,count=0;
   for(let i=0;i<=steps;i++){
+   // Retain the same sequence of 51 random draws per path at every force bound.
    if(i%interval===0)u=eps*(draw()*2-1);
-   pts.push([x,v]);forces.push(u);
+   xs[i]=x;vs[i]=v;
+   mx=Math.max(mx,Math.abs(x));mv=Math.max(mv,Math.abs(v));
+   // The first visit establishes a well. Each subsequent visit to the opposite
+   // well counts once, ignoring brief reversals near the central ridge.
+   if(Math.abs(x)>=.9){
+     const next=x>0?1:-1;
+     if(side&&side!==next)count++;
+     side=next;
+   }
+   if(j===example)switches[i]=count;
    const p=v,q=acc(x,v,u);
    const r=v+.5*dt*q,s=acc(x+.5*dt*p,r,u);
    const a=v+.5*dt*s,b=acc(x+.5*dt*r,a,u);
@@ -1369,16 +1389,24 @@ function simulate(eps) {
    x+=dt*(p+2*r+2*a+c)/6;
    v+=dt*(q+2*s+2*b+d)/6;
   }
-  curves.push({pts,forces});
+  if(count>=1)total++;
+  if(count>=2)roundTrips++;
+  curves.push({xs,vs});
  }
- return curves;
+ // Keep the axes stationary throughout each run, including all extrema.
+ const span=Math.max(1.514,1.315+.59*eps,mx+.036);
+ const sx=321/span,sy=Math.min(212,153/Math.max(.35+1.49*eps,mv));
+ const X=x=>ox+sx*x,Y=v=>oy-sy*v;
+ // The plotted height is proportional to log(1 + 8(V-min V)). This keeps
+ // both wells visible while fitting large excursions. The ODE uses the original V.
+ const logHeight=x=>Math.log(8*V(x));
+ const gain=Math.min(76/logHeight(0),137/logHeight(span));
+ const bed=x=>508-gain*logHeight(x);
+ return {curves,switches,sx,sy,span,X,Y,bed,mx,mv,roundTrips,total,eps};
 }
-const width=750,height=552,ox=375,oy=202,scale=212;
-const X=x=>ox+scale*x,Y=v=>oy-212*v;
-const V=x=>x*x*(x*x-2)/4, bed=x=>433-302*V(x);
-const coral='#df2336',royal='#1547d7',ink='#112147',slate='#536890';
-function scene(ctx,data,frame,epsilon){
- const end=Math.max(0,Math.min(steps,frame|0)),zero=epsilon<=0;
+function scene(ctx,data,frame){
+ const {curves,sx,sy,span,X,Y,bed,eps}=data;
+ const end=Math.max(0,Math.min(steps,frame|0)),zero=eps<=0;
  const dot=(x,y,r,col,stroke,sw=1)=>{
    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=col;ctx.fill();
    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}
@@ -1397,75 +1425,75 @@ function scene(ctx,data,frame,epsilon){
    ctx.fillStyle=col;ctx.textAlign=align;ctx.fillText(t,x,y);
  };
  const both=(l,r)=>{
-   const g=ctx.createLinearGradient(ox-180,0,ox+180,0);g.addColorStop(0,l);g.addColorStop(.44,l);g.addColorStop(.56,r);g.addColorStop(1,r);return g;
+   const g=ctx.createLinearGradient(ox-sx,0,ox+sx,0);g.addColorStop(0,l);g.addColorStop(.39,l);g.addColorStop(.61,r);g.addColorStop(1,r);return g;
  };
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- // Direction field for the unforced flow
+ // Unforced direction field, transformed to the displayed axis scales.
  for(let i=-10;i<=10;i++)for(let j=-5;j<=5;j++){
-   const x=.147*i,v=.147*j,px=X(x),py=Y(v),a=x-x*x*x-drag*v,n=Math.hypot(v,a);
-   if(!i||!j||n<.1)continue;
-   const u=6.4*v/n,w=-6.4*a/n;
+   const px=ox+31*i,py=oy-30*j,x=(px-ox)/sx,v=(oy-py)/sy,a=x-x*x*x-drag*v,n=Math.hypot(sx*v,sy*a);
+   if(!i||!j||n<13)continue;
+   const u=6.4*sx*v/n,w=-6.4*sy*a/n;
    arrow(px-u,py-w,px+u,py+w,'rgba(98,125,174,.29)',1.1,4.1);
  }
- arrow(44,oy,707,oy,'#869dc5',1.15,7);arrow(ox,374,ox,24,'#869dc5',1.15,7);
- txt('v',ox+17,34,25,slate,'left',true);txt('x',719,209,25,slate,'left',true);
- const valleys=ctx.createLinearGradient(0,378,0,516);valleys.addColorStop(0,'#d6e2f3');valleys.addColorStop(.62,'#c9d8f5');valleys.addColorStop(1,'#d6e2f300');
- ctx.beginPath();ctx.moveTo(X(-1.514),bed(-1.514));
- for(let i=1;i<=360;i++){const x=(i/180-1)*1.514;ctx.lineTo(X(x),bed(x))}
- ctx.lineTo(X(1.514),534);ctx.lineTo(X(-1.514),534);ctx.closePath();
- ctx.save();ctx.clip();ctx.globalAlpha=.27;ctx.fillStyle=valleys;ctx.fillRect(30,338,688,179);ctx.restore();
- const tint=both('#b94965','#2c56c6');
- ctx.beginPath();for(let i=0;i<=360;i++){const x=(i/180-1)*1.514;ctx.lineTo(X(x),bed(x))}
- ctx.strokeStyle=tint;ctx.lineWidth=2.25;ctx.stroke();
+ arrow(44,oy,707,oy,'#869dc5',1.15,7);arrow(ox,357,ox,20,'#869dc5',1.15,7);
+ txt('v',ox+17,30,25,slate,'left',true);txt('x',719,oy+7,25,slate,'left',true);
+ const valleys=ctx.createLinearGradient(0,370,0,516);valleys.addColorStop(0,'#d6e2f3');valleys.addColorStop(.62,'#c9d8f5');valleys.addColorStop(1,'#d6e2f300');
+ ctx.beginPath();
+ for(let i=0;i<=480;i++){const x=(i/240-1)*span;ctx.lineTo(X(x),bed(x))}
+ ctx.strokeStyle=both('#b94965','#2c56c6');ctx.lineWidth=2.25;ctx.stroke();
+ ctx.lineTo(X(span),532);ctx.lineTo(X(-span),532);ctx.closePath();
+ ctx.save();ctx.globalAlpha=.31;ctx.fillStyle=valleys;ctx.fill();ctx.restore();
  for(const s of [-1,1]){
    ctx.setLineDash([2,6]);line(X(s),oy+8,X(s),bed(s),'#819bca99',1.28);ctx.setLineDash([]);
    dot(X(s),oy,4.3,'#fcfdff','#677eaa',1.55);
    txt(s<0?'−1':'+1',X(s),536,18,slate);
  }
- txt('V(x)',ox,474,23,slate,'center',true);
- const color=both(coral,royal),paths=zero?data.slice(0,1):data;
- const draw=(ps,a,b,w,alpha,paint)=>{
-   ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(X(ps[a][0]),Y(ps[a][1]));
-   for(let j=a+2;j<b;j+=2)ctx.lineTo(X(ps[j][0]),Y(ps[j][1]));
-   ctx.lineTo(X(ps[b][0]),Y(ps[b][1]));ctx.strokeStyle=paint;ctx.lineWidth=w;ctx.stroke();
+ txt('V(x)',ox,Math.min(bed(0)+38,518),23,slate,'center',true);
+ txt('log scale',ox,Math.min(bed(0)+61,541),16,slate);
+ const color=both(coral,royal);
+ const trace=(p,a,b,w,alpha,paint)=>{
+   ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(X(p.xs[a]),Y(p.vs[a]));
+   for(let j=a+2;j<b;j+=2)ctx.lineTo(X(p.xs[j]),Y(p.vs[j]));
+   ctx.lineTo(X(p.xs[b]),Y(p.vs[b]));ctx.strokeStyle=paint;ctx.lineWidth=w;ctx.stroke();
  };
- const selected=[];
- for(const sign of [-1,1]){
-   const candidate=paths.findIndex(p=>(sign*p.pts[steps][0])>0.78);
-   if(candidate>=0)selected.push(candidate);
+ const strength=Math.min(1,Math.max(0,(eps-.26)/.76));
+ if(!zero){
+   for(const p of curves){
+     trace(p,0,end,1.15,.12-.061*strength,color);
+     trace(p,Math.max(0,end-67),end,1.65,.31-.1*strength,color);
+   }
+   ctx.globalAlpha=1;
+   for(const p of curves){
+     const x=p.xs[end],v=p.vs[end],col=x<0?coral:royal;
+     dot(X(x),Y(v),2.8,col+'c0');dot(X(x),bed(x),3.2,col+'b0');
+   }
  }
- for(const p of paths){
-   draw(p.pts,0,end,1.12,zero?.65:.12,color);
-   draw(p.pts,Math.max(0,end-82),end,1.65,zero?.9:.34,color);
- }
+ // The highlighted realisation keeps its identity across both panels and bounds.
+ const selected=curves[example],x=selected.xs[end],v=selected.vs[end],col=x<0?coral:royal;
+ const startTail=Math.max(0,end-111);
+ trace(selected,0,end,1.55,zero?.88:.35,color);
+ trace(selected,startTail,end,5,.72,'#fff');
+ trace(selected,startTail,end,2.7,1,color);
  ctx.globalAlpha=1;
- for(const j of selected){
-   const [x,v]=paths[j].pts[end];
-   const c=x<0?coral:royal;
-   ctx.setLineDash([4,5]);line(X(x),Y(v),X(x),bed(x),c+'88',1.35);ctx.setLineDash([]);
-   draw(paths[j].pts,0,end,1.65,.82,color);
- }
- ctx.globalAlpha=1;
- for(const {pts} of paths){
-   const [x,v]=pts[end],col=x<0?coral:royal;
-   dot(X(x),Y(v),2.85,col+'d9');
-   dot(X(x),bed(x),3.15,col+'bf');
- }
- for(const j of selected){
-   const [x,v]=paths[j].pts[end],col=x<0?coral:royal;
-   dot(X(x),Y(v),6.2,col,'white',2);
-   dot(X(x),bed(x),6.2,col,'white',2);
+ ctx.setLineDash([5,5]);line(X(x),Y(v),X(x),bed(x),col+'b5',1.9);ctx.setLineDash([]);
+ for(const y of [Y(v),bed(x)]){
+   dot(X(x),y,9.5,'white',col,1.65);
+   dot(X(x),y,6.3,col);
  }
  ctx.restore();
 }
 
 const el=id=>document.getElementById(id);
 const plot=el("ensemble-plot"),ctx=plot.getContext("2d"),play=el("osc-play"),slider=el("magnitude"),note=el("model-note");
+const readout=el("well-count");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-let live=!reduce.matches,visible=true,t=reduce.matches?1080:630,prev=0,raf=0,eps=Number(slider.value),curves=simulate(eps);
+let live=!reduce.matches,visible=true,t=reduce.matches?1130:576,prev=0,raf=0,eps=Number(slider.value),curves=simulate(eps);
 function paint(){
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,750,552);
-  scene(ctx,curves,Math.min(steps,t),eps);
+  const frame=Math.min(steps,Math.floor(t));
+  scene(ctx,curves,frame);
+  const count=curves.switches[frame],message=count+(count===1?" well switch":" well switches");
+  if(readout.textContent!==message)readout.textContent=message;
 }
 function act(now){
   raf=0;
@@ -1473,7 +1501,7 @@ function act(now){
   if(!prev)prev=now;
   if(now-prev>=39){
     const last=t;t+=Math.min(now-prev,125)/10;prev=now;
-    if(t>=1410)t=0;
+    if(t>=1300)t=0;
     if(last<=steps||t<=steps)paint();
   }
   raf=requestAnimationFrame(act);
@@ -1493,7 +1521,10 @@ slider.oninput=()=>{
   el("bound-value").textContent=eps.toFixed(2);
   curves=simulate(eps);paint();
 };
-el("model-open").onclick=()=>{note.showModal();note.scrollTop=0;sync()};
+el("model-open").onclick=()=>{
+  el("run-summary").textContent="At ε = "+eps.toFixed(2)+", "+curves.roundTrips+" of 96 trajectories make at least one return trip over the full 20 time units.";
+  note.showModal();note.scrollTop=0;sync()
+};
 el("model-close").onclick=()=>note.close();
 note.addEventListener('click',e=>{if(e.target===note)note.close()});
 note.addEventListener('close',sync);
