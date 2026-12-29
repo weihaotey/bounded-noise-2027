@@ -952,6 +952,7 @@ This subset is distributed under the same GUST Font License.
     @media(max-width:590px){.topbar .wrap{gap:.48rem}}
     @media(max-width:365px){.topbar .wrap{gap:.2rem}}
 </style>
+  <style>.math-inner .reading p + h3 {margin-top:1.25rem}</style>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to workshop details</a>
@@ -1038,7 +1039,7 @@ This subset is distributed under the same GUST Font License.
               <input type="range" min="0" max="2" step="0.01" value="1.2" id="magnitude">
               <button id="model-open" class="explain" aria-haspopup="dialog" type="button">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
             </div>
-            <a class="duff-link" href="simulations.html">Explore the Duffing basins of attraction</a>
+            <a class="duff-link" href="simulations.html#basins">Explore the Duffing basins of attraction</a>
           </figcaption>
         </figure>
         <dialog id="model-note" aria-labelledby="model-title">
@@ -1083,7 +1084,13 @@ This subset is distributed under the same GUST Font License.
             <h3>Reading the two views</h3>
             <p>The upper plot shows position and velocity. The arrows give the unforced dynamics. The lower plot places each ball on the potential <i>V</i>(<i>x</i>) = <i>x</i><sup>4</sup>/4 − <i>x</i><sup>2</sup>/2 + 3/8. The constant makes the potential positive so we can use a logarithmic scale without changing the force.</p>
             <p>A visit to the left well means <i>x</i> ≤ −0.9 and a visit to the right means <i>x</i> ≥ 0.9. After the first visit we count one switch each time the ball reaches the opposite well. Two switches make a return trip.</p>
-            <p class="footnote reference">We adapted the reflected noise on the unit disk in R. T. Botts, A. J. Homburg and T. R. Young, <a href="https://doi.org/10.3934/dcds.2012.32.2997" target="_blank" rel="noopener noreferrer">The Hopf bifurcation with bounded noise</a> (2012), <a href="https://arxiv.org/pdf/1108.4053#page=9" target="_blank" rel="noopener noreferrer">§4.2, equation (21)</a>, to a one-dimensional force.</p>
+            <div class="reading footnote">
+              <h3>Main reference</h3>
+              <p><a href="https://doi.org/10.1016/j.jappmathmech.2007.12.001" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a><br>A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007). <i>Journal of Applied Mathematics and Mechanics</i> 71, 809–818.</p>
+              <p>In <a href="https://www.sciencedirect.com/science/article/pii/S002189280700144X" target="_blank" rel="noopener noreferrer">§4</a>, the authors use velocity-gradient control to study escape from the left well. We use the same form of bounded additive force in the acceleration. The damping coefficient is 0.23 here and 0.25 in their Figure 5.</p>
+              <h3>Related paper</h3>
+              <p><a href="https://doi.org/10.3934/dcds.2012.32.2997" target="_blank" rel="noopener noreferrer">The Hopf bifurcation with bounded noise</a><br>R. T. Botts, A. J. Homburg and T. R. Young (2012). We adapted the reflected noise on the unit disk in <a href="https://arxiv.org/pdf/1108.4053#page=9" target="_blank" rel="noopener noreferrer">§4.2, equation (21)</a> to a one-dimensional force.</p>
+            </div>
           </div>
         </dialog>
 

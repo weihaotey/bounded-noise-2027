@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Numerical simulations and ideas · Bounded Noise 2027</title>
   <meta name="author" content="Wei Hao Tey">
-  <meta name="description" content="Explore Duffing basins with and without bounded noise, invariant sets, the Hénon boundary map and a time-dependent attractor.">
+  <meta name="description" content="Explore the Hénon boundary map, a time-dependent attractor and a workshop idea on Duffing basins and invariant sets under bounded forcing.">
   <meta name="theme-color" content="#fffefb">
   <meta property="og:title" content="Numerical simulations and ideas · Bounded Noise 2027">
-  <meta property="og:description" content="Explore Duffing basins with and without bounded noise, invariant sets, the Hénon boundary map and a time-dependent attractor.">
+  <meta property="og:description" content="Explore the Hénon boundary map, a time-dependent attractor and a workshop idea on Duffing basins and invariant sets under bounded forcing.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2036%22%20fill%3D%22%23df2336%22%3E%0A%20%20%3Cpath%20d%3D%22M57.6%2012.5C57.6%2012.6%2057.6%2012.7%2057.7%2012.9%2057.7%2013.1%2057.7%2013.3%2057.7%2013.5%2057.6%2014%2057.5%2014.5%2057.2%2014.9%2056.5%2015.8%2055.3%2016%2054.1%2016.1%2052.1%2016.2%2050.3%2015.7%2048.4%2015.3%2046.3%2014.8%2044.1%2014.2%2042%2013.7%2036%2012.2%2030%2011%2024%209.8%2020.2%209.1%2016.5%208.4%2012.7%207.8%2010.5%207.4%208.3%207.1%206.1%206.6%205.3%206.5%204.6%206.3%203.8%206.2%203.2%206%202.6%205.9%202%205.6%201.2%205.2%200.5%204.2%200.5%203.3%200.5%202.4%201%201.5%201.7%201.1%202.4%200.7%203.2%200.6%204%200.6%206.1%200.6%208.1%200.8%2010.2%201%2016.2%201.5%2022.4%202.1%2028.5%202.8%2034.5%203.5%2040.5%204.3%2046.5%205.2%2048.3%205.4%2050.1%205.7%2051.8%206.1%2052.8%206.3%2053.8%206.5%2054.8%206.7%2056%206.9%2057.2%207%2058.2%207.7%2059%208.2%2059.6%209.1%2059.6%2010%2059.6%2010.6%2059.2%2011.3%2058.8%2011.8%2058.6%2012.1%2058.4%2012.2%2058.1%2012.3%2057.9%2012.4%2057.6%2012.4%2057.6%2012.5Z%22/%3E%0A%20%20%3Cpath%20d%3D%22M79.5%2013.2C79.9%2013.1%2080.2%2012.9%2080.5%2012.8%2081%2012.6%2081.5%2012.6%2082.1%2012.6%2084.2%2012.7%2086.3%2013.1%2088.4%2013.7%2090.3%2014.3%2092.2%2015%2094%2015.9%2095.5%2016.6%2097%2017.5%2098.1%2018.8%2098.9%2019.8%2099.5%2021.1%2099.5%2022.3%2099.5%2023.3%2099.2%2024.3%2098.7%2025.1%2098.1%2026%2097.3%2026.7%2096.4%2027.4%2094.8%2028.6%2092.9%2029.4%2091%2030.2%2088.2%2031.3%2085.3%2032.1%2082.4%2032.9%2080.2%2033.5%2078%2034%2075.7%2034.5%2073.3%2035%2070.8%2035.4%2068.3%2035.4%2068.1%2035.4%2067.9%2035.4%2067.7%2035.4%2067%2035.3%2066.3%2035.1%2065.8%2034.6%2065.3%2034.2%2065%2033.4%2065%2032.7%2065%2031.9%2065.4%2031.2%2066%2030.7%2066.6%2030.1%2067.5%2029.9%2068.3%2029.7%2070.3%2029.2%2072.2%2028.7%2074.2%2028.2%2076.4%2027.5%2078.7%2026.8%2080.8%2026%2081.9%2025.5%2083%2025%2084.1%2024.4%2084.6%2024.2%2085%2023.9%2085.3%2023.7%2085.4%2023.5%2085.5%2023.4%2085.7%2023.3%2085.8%2023.2%2086%2023.1%2086%2023%2086%2022.9%2085.8%2022.9%2085.8%2022.8%2085.6%2022.7%2085.5%2022.6%2085.4%2022.5%2085.1%2022.2%2084.7%2022%2084.4%2021.8%2083%2021%2081.6%2020.3%2080.3%2019.7%2079.7%2019.5%2079.1%2019.2%2078.5%2018.9%2077.9%2018.6%2077.4%2018.3%2077%2017.8%2076.3%2016.8%2076.2%2015.4%2076.9%2014.4%2077.2%2013.9%2077.7%2013.6%2078.3%2013.4%2078.7%2013.3%2079.1%2013.3%2079.5%2013.2Z%22/%3E%0A%3C/svg%3E">
 
@@ -1073,6 +1073,26 @@ This subset is distributed under the same GUST Font License.
       .basin-example {margin-top:1.1rem;padding-top:1rem}
     }
 </style>
+  <style>
+    .math-inner .reading p + h3 {margin-top:1.25rem}
+    #showcase {border-top:0;padding-top:.55rem}
+    .workshop-idea {margin-bottom:2rem}
+    .workshop-idea .eyebrow {margin:0 0 .78rem}
+    .workshop-idea p + p {max-width:88ch;font-size:clamp(1.075rem,1.45vw,1.27rem);line-height:1.5;text-wrap:pretty}
+    #basins .basins-layout {padding-bottom:0}
+    .literature {width:var(--width);margin:clamp(2rem,3vw,3rem) auto 0;border-top:1px solid var(--rule);padding:1.25rem 0 0;display:grid;grid-template-columns:minmax(0,40%) minmax(0,52%);gap:8%;font-size:1.035rem;line-height:1.46;color:var(--muted)}
+    .literature h3 {color:var(--ink);font-size:1.05rem;font-weight:700;letter-spacing:0;margin:0 0 .45rem}
+    .literature p {text-wrap:pretty;margin:0}
+    .literature p + p {margin-top:.28rem}
+    .literature .authors {font-size:.96rem}
+    .literature a {color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:.06em;text-decoration-color:#005c7b85}
+    .literature a:hover,.literature a:focus-visible {text-decoration-color:currentColor;color:#003c50}
+    @media(max-width:850px){
+      .literature {grid-template-columns:1fr;gap:1.15rem;font-size:1rem}
+      .literature h3 {font-size:1rem;margin-bottom:.25rem}
+      .workshop-idea {margin-bottom:1.45rem}
+    }
+  </style>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to simulations</a>
@@ -1094,10 +1114,10 @@ This subset is distributed under the same GUST Font License.
     <div class="wrap">
       <a class="brand" href="index.html"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span>Bounded Noise <b>2027</b></span></a>
       <nav class="nav" aria-label="Simulations">
-        <a href="#basins">Basins</a>
-        <a href="#duffing">Invariant sets</a>
         <a href="#showcase">Hénon map</a>
         <a href="#continuous">Moving attractor</a>
+        <a href="#basins">Duffing basins</a>
+        <a href="#duffing">Invariant sets</a>
       </nav>
       <a href="index.html" class="workshop-home" aria-label="Workshop home"><span class="home-wide">Workshop</span><span class="home-short">Home</span></a>
       <div class="menu dropdown">
@@ -1105,10 +1125,10 @@ This subset is distributed under the same GUST Font License.
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
         <nav id="small-nav" class="menu-list" aria-label="Simulations" hidden>
-        <a href="#basins">Basins</a>
-        <a href="#duffing">Invariant sets</a>
         <a href="#showcase">Hénon map</a>
         <a href="#continuous">Moving attractor</a>
+        <a href="#basins">Duffing basins</a>
+        <a href="#duffing">Invariant sets</a>
         </nav>
       </div>
     </div>
@@ -1117,162 +1137,6 @@ This subset is distributed under the same GUST Font License.
   <div class="wrap sim-heading">
     <h1>Numerical simulations and ideas</h1>
   </div>
-  <section id="basins" aria-labelledby="basin-title">
-    <div class="wrap basins-layout">
-      <div class="basin-intro">
-        <h2 id="basin-title">Duffing basins of attraction</h2>
-        <p>Can a small force change which well the ball settles in? Click the plot to launch trajectories. Compare <b>ε = 0</b> with <b>ε = 0.01</b> at the same point.</p>
-        <div class="noise-label"><label for="b-e">Noise bound <i>ε</i></label><output for="b-e" id="b-e-value">0.01</output></div>
-        <input type="range" min="0" max="0.03" step="0.001" value="0.01" id="b-e">
-        <div class="b-presets" role="group" aria-label="Set the noise bound">
-          <button data-eps="0">0</button><button data-eps="0.005">0.005</button><button data-eps="0.01" aria-pressed="true">0.01</button><button data-eps="0.02">0.02</button><button data-eps="0.03">0.03</button>
-        </div>
-      </div>
-      <figure class="basin-preview" aria-labelledby="basin-title">
-        <div class="b-top">
-          <div class="basin-key">
-            <span><i class="b-left"></i>Left well</span>
-            <span><i class="b-right"></i>Right well</span>
-            <span id="b-gap-key"><i class="b-gap"></i>Uncertain</span>
-          </div>
-          <select id="b-zoom" aria-label="Phase plane view"><option>Standard view</option><option>Near the wells</option><option>Wider view</option></select>
-        </div>
-        <canvas id="b-plot" tabindex="0" role="img" aria-label="Duffing basins in position and velocity" aria-describedby="b-key-help b-summary"></canvas>
-        <p class="sr-only" id="b-key-help">Click to start trajectories, or move the initial point using the arrow keys and press Enter. Hold Shift for smaller steps.</p>
-        <figcaption>
-          <div class="b-info"><span id="b-coords"></span><span id="b-summary" role="status"></span></div>
-          <div class="b-row b-controls">
-            <button id="b-play" class="motion" type="button" aria-label="Play trajectories">
-              <svg class="pause" viewBox="0 0 16 16" aria-hidden="true" hidden><rect x="3.8" y="3" width="2.8" height="10" rx=".7"/><rect x="9.4" y="3" width="2.8" height="10" rx=".7"/></svg>
-              <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.9v10.2L13 8Z"/></svg>
-            </button>
-            <input type="range" min="0" max="2400" step="1" id="b-time" value="2400" aria-label="Trajectory time">
-            <output id="b-clock" for="b-time">t = 40</output>
-            <button type="button" id="b-new" class="text-action">New paths</button>
-            <button type="button" id="b-clear" class="text-action">Basins only</button>
-          </div>
-          <div class="b-row b-compare">
-            <label id="b-zero-wrap"><input type="checkbox" id="b-zero" checked> <span class="b-dashed"></span> Zero-noise boundary</label>
-            <button id="b-open" class="explain" type="button" aria-haspopup="dialog">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
-          </div>
-        </figcaption>
-      </figure>
-      <div class="basin-example">
-        <div class="b-slice-label">Start at <i>x</i>₀ = −1 and choose a velocity <i>v</i>₀</div>
-        <div class="b-presets b-start" role="group" aria-label="Initial velocity at position minus one">
-          <button data-vel="0.8">0.80</button><button data-vel="0.85" aria-pressed="true">0.85</button><button data-vel="edge" title="Start on the deterministic stable manifold">Boundary</button><button data-vel="1">1.00</button><button data-vel="1.5">1.50</button>
-        </div>
-        <p id="b-cut"></p>
-        <div class="b-strip-wrap">
-          <div class="b-strip" id="b-strip"><span id="b-pin"></span></div>
-          <input id="b-v" type="range" min="0.8" step="0.0001" max="0.91" value="0.85" aria-label="Fine adjustment of velocity at position minus one">
-        </div>
-        <div class="b-ruler"><span>0.80</span><span>0.91</span></div>
-        <p id="b-change"></p>
-      </div>
-    </div>
-    <dialog id="b-note" aria-labelledby="b-heading"><div class="math-inner">
-      <button type="button" id="b-close" aria-label="Close basin model"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
-      <p class="eyebrow">Duffing oscillator</p>
-      <h2 id="b-heading">How the basins change</h2>
-      <p>Each point gives the initial position <i>x</i> and velocity <i>v</i>. The white circle marks the chosen point. A purple line highlights one path. The diamond marks the unforced saddle.</p>
-      <div class="equations">ẋ = <i>v</i> &nbsp;&nbsp; <i>v</i>̇ = <i>x</i> − <i>x</i>³ − 0.23<i>v</i> + <i>u</i>(<i>t</i>)<br>|<i>u</i>(<i>t</i>)| ≤ <i>ε</i></div>
-      <h3>Two basins and a boundary</h3>
-      <p>At zero noise, the blue and orange basins lead to (−1, 0) and (1, 0). Every point on the dark curve tends to (0, 0). This curve is the stable manifold of the saddle. We trace it backwards so that numerical errors do not push the trajectory into a well.</p>
-      <p>With bounded noise the two equilibria give way to small minimal invariant sets. The coloured basins approximate the initial states from which <b>every</b> admissible force leads towards the corresponding set. Inside the pale band, the outcome can depend on the forcing. At an edge, a special forcing can keep a trajectory on the basin boundary. The dashed line marks the original stable manifold.</p>
-      <h3>Computing the edges</h3>
-      <p>For the left basin, we find the saddle (<i>s</i>, 0) near the origin for <i>u</i> = +<i>ε</i> by solving <i>s</i> − <i>s</i>³ + <i>ε</i> = 0. We follow both stable branches backwards. The extremal force maximises the normal velocity, so <i>u</i> = <i>ε</i> sgn(<i>p</i><sub>v</sub>) for the normal covector <i>p</i>.</p>
-      <p>Along the stationary boundary the Hamiltonian vanishes. The force switches at successive turning points where <i>v</i> = 0. We compute the switching times in advance and integrate each arc with fourth-order Runge–Kutta. Reflection through the origin gives the right basin. Only the visible part of each branch is shown.</p>
-      <p>The small strip shows a cut at <i>x</i> = −1 near the first positive velocity threshold. Drag the marker to change the initial velocity. The dashed tick marks the deterministic threshold. The areas refer to the standard window, −2.35 ≤ <i>x</i> ≤ 2.35 and −2.55 ≤ <i>v</i> ≤ 2.55.</p>
-      <h3>Random trajectories</h3>
-      <p>At positive noise, each click launches 96 independent samples of reflected Brownian forcing on [−<i>ε</i>, <i>ε</i>]. The force is sampled every 1/60 time unit, interpolated linearly and integrated in the differential equation using fourth-order Runge–Kutta. Changing <i>ε</i> reuses the same normalised samples. <b>New paths</b> draws fresh ones.</p>
-      <p>The counts give the side of <i>x</i> = 0 at time 40. Even when all sample paths end on the same side, other admissible forces may give a different outcome. The shading comes from the boundary equations.</p>
-      <p class="footnote reference">See the <a href="index.html#experiment-title">workshop experiment</a> for the forcing model adapted from <a href="https://arxiv.org/pdf/1108.4053#page=9" target="_blank" rel="noopener noreferrer">Botts, Homburg &amp; Young (2012), §4.2</a>. The next example gives the <a href="#duffing">boundary equations for larger noise</a>.</p>
-    </div></dialog>
-  </section>
-    <section class="section feature tinted" id="duffing" aria-labelledby="duffing-title">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow"><span>Duffing oscillator · Invariant sets</span></p>
-          <h2 id="duffing-title">Can the two wells communicate?</h2>
-          <div class="prose">
-            <p>Start at rest at the bottom of a well. Where can the ball go if the force can vary in any way within the bound <i>ε</i>?</p>
-            <p>The <b class="duff-red">minimal invariant set</b> contains the positions and velocities reachable from the equilibrium, including their limits. The <b class="duff-blue">dual repeller</b> lies outside the basin of attraction. From a point in the white gap, every allowed forcing brings the motion towards the red set.</p>
-            <p>Compare <button type="button" class="text-action d-preset" data-e="0.08">0.08</button>, <button type="button" class="text-action d-preset" data-e="0.1115">0.1115</button> and <button type="button" class="text-action d-preset" data-e="0.112">0.112</button>. The red and blue boundaries approach each other. Then a single red region spans both wells. Try <button type="button" class="text-action d-preset" data-e="1.2">1.20</button> with <b>Random paths</b> to see crossings.</p>
-            <div class="paper-links">
-              <a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Homburg &amp; Young (2006)</a>
-              <a href="https://doi.org/10.1080/00207210500171620" target="_blank" rel="noopener noreferrer">McGehee &amp; Wiandt (2006)</a>
-            </div>
-          </div>
-        </div>
-        <figure class="duff-figure" aria-labelledby="duffing-title">
-          <div class="duff-head">
-            <div class="view-pick" role="group" aria-label="Duffing animation">
-              <button type="button" class="view-choice" aria-pressed="true" id="d-boundaries">Boundaries</button>
-              <button type="button" class="view-choice" aria-pressed="false" id="d-random">Random paths</button>
-            </div>
-            <div class="options" role="group" aria-label="Choose the starting well and its associated dual">
-              <button type="button" data-well="both" aria-pressed="true">Both wells</button>
-              <button type="button" data-well="left" aria-pressed="false">Left</button>
-              <button type="button" data-well="right" aria-pressed="false">Right</button>
-            </div>
-          </div>
-          <canvas id="d-canvas" width="1536" height="1032" role="img" aria-label="Numerical invariant regions in position and velocity for the forced Duffing oscillator"></canvas>
-          <figcaption>
-            <div class="duff-areas">
-              <span>Area in view</span>
-              <span class="duff-red"><i aria-hidden="true"></i><span id="d-m-label">Minimal sets</span> <b id="d-ma"></b></span>
-              <span class="duff-blue"><i aria-hidden="true"></i>Dual repeller <b id="d-ra"></b></span>
-            </div>
-            <div class="art-control duff-controls">
-              <button type="button" class="motion" id="d-run" aria-label="Pause boundary animation">
-                <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".7"/><rect x="9.4" y="3" width="2.6" height="10" rx=".7"/></svg>
-                <svg class="play" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4.5 2.9v10.2L13 8Z"/></svg>
-              </button>
-              <label for="d-index"><i>ε</i> = <output id="d-e" for="d-index">0.08</output></label>
-              <input id="d-index" type="range" min="0" max="12" value="0" step="1" aria-label="Force bound, 13 computed values" aria-valuetext="0.08">
-              <button type="button" id="d-open" class="explain" aria-haspopup="dialog">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
-            </div>
-            <p id="d-status" aria-live="polite"></p>
-          </figcaption>
-        </figure>
-        <dialog id="d-note" aria-labelledby="d-heading">
-          <div class="math-inner">
-            <button type="button" class="d-close" id="d-close" aria-label="Close Duffing boundary model"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
-            <p class="eyebrow">Duffing oscillator · Continuous time</p>
-            <h2 id="d-heading">Following the boundaries</h2>
-            <p id="d-summary" class="params"></p>
-            <p>The force acts only on the acceleration. To compute the sets we allow every measurable force with |<i>u</i>(<i>t</i>)| ≤ <i>ε</i>. The two unforced stable equilibria are (−1, 0) and (1, 0).</p>
-            <div class="equations"><i>x&#x307;</i> = <i>v</i> &nbsp; &nbsp; <i>v&#x307;</i> = <i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i> + <i>u</i></div>
-            <h3>Which set is the dual of which?</h3>
-            <p>At small bounds, <b>Both wells</b> selects the union <i>M</i> of two minimal invariant sets. Select <b>Left</b> or <b>Right</b> to study just one. In that case, the opposite well also belongs to the dual repeller.</p>
-            <p>The basin <i>B</i>(<i>M</i>) consists of states whose entire reachable set approaches <i>M</i>. The dual repeller <i>M</i><sup>*</sup> is the complement of this open basin, including its boundary. A point in blue can have a trajectory that avoids capture. A random trajectory from that point may still enter the basin.</p>
-            <p>The red area is the area of the selected set or union. The blue area counts only the part of the dual repeller in the displayed window. Its outer frame is a plotting limit. The axes expand for <i>ε</i> ≥ 0.50.</p>
-            <h3>The boundary differential equation</h3>
-            <p>Let <i>p</i> = (<i>p</i><sub>x</sub>, <i>p</i><sub>v</sub>) be a nonzero normal covector. It points out of the red set or into the blue set. Maximising the normal velocity gives the Hamiltonian</p>
-            <div class="equations"><i>H</i> = <i>p</i><sub>x</sub><i>v</i> + <i>p</i><sub>v</sub>(<i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i>) + <i>ε</i>|<i>p</i><sub>v</sub>|.</div>
-            <p>On a regular stationary boundary, <i>H</i> = 0. We integrate the state equations together with the adjoint equations</p>
-            <div class="equations"><i>p&#x307;</i><sub>x</sub> = (3<i>x</i><sup>2</sup> − 1)<i>p</i><sub>v</sub><br><i>p&#x307;</i><sub>v</sub> = −<i>p</i><sub>x</sub> + 0.23<i>p</i><sub>v</sub><br><i>u</i> = <i>ε</i> sgn(<i>p</i><sub>v</sub>) &nbsp; for <i>p</i><sub>v</sub> ≠ 0.</div>
-            <p>At a transverse zero of <i>p</i><sub>v</sub>, the force switches sign. Writing the unit normal as (cos <i>θ</i>, sin <i>θ</i>) gives the equation used here.</p>
-            <div class="equations"><i>θ&#x307;</i> = (1 − 3<i>x</i><sup>2</sup>) sin<sup>2</sup> <i>θ</i> − cos<sup>2</sup> <i>θ</i><br>+ 0.23 sin <i>θ</i> cos <i>θ</i></div>
-            <h3>Finding the closed regions</h3>
-            <p>We start at a right turn (<i>r</i>, 0), follow −<i>ε</i> to the left turn, then +<i>ε</i> to the next right turn <i>P</i><sub>ε</sub>(<i>r</i>). A fixed point closes the orbit. The inner cycle bounds a minimal region. When a second, unstable cycle surrounds it, we trace that cycle backwards to obtain the basin boundary.</p>
-            <p>For the presets from 0.08 to 0.11, the left basin has a corner. We integrate the two stable branches of the saddle for <i>u</i> = +<i>ε</i> backwards, switching force at the left turn on one branch. We stop at their first meeting. The right basin follows by the symmetry (<i>x</i>, <i>v</i>) ↦ (−<i>x</i>, −<i>v</i>).</p>
-            <p>Solving <i>P</i><sub>ε</sub>(<i>r</i>) = <i>r</i> and <i>P</i>′<sub>ε</sub>(<i>r</i>) = 1 gives a numerical fold near <i>ε</i> = 0.111699. At the larger bounds shown, a single extremal cycle surrounds both wells. These are numerical approximations. The fold calculation alone does not prove a global escape threshold.</p>
-            <p>For each of the 13 bounds, we computed the turning points, travel times and intersections by numerical shooting. The page integrates the boundary equations on each smooth arc by fourth-order Runge–Kutta with steps at most 0.001. The moving arrows show normals and travel at a visual pace along the curves.</p>
-            <h3>Random paths</h3>
-            <p>The 96 trajectories use the same reflected noise samples as the initial example in the <a href="index.html#experiment-title" id="d-hero-link">opening simulation</a>, starting at rest in the selected well or split equally between the wells. Each run lasts 20 time units. The shaded areas come from the boundary equations. A finite sample may explore only a fraction of them.</p>
-            <div class="reading footnote">
-              <h3>Related papers</h3>
-              <p><a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Hard bifurcations in dynamical systems with bounded random perturbations</a><br>A. J. Homburg and T. Young (2006). Bounded noise and changes in stationary supports.</p>
-              <p><a href="https://doi.org/10.1080/00207210500171620" target="_blank" rel="noopener noreferrer">Conley decomposition for closed relations</a><br>R. P. McGehee and T. Wiandt (2006), §10. Attraction basins and dual repellers.</p>
-              <p><a href="https://arxiv.org/pdf/1105.5018#page=6" target="_blank" rel="noopener noreferrer">Topological bifurcations of minimal invariant sets for set-valued dynamical systems</a><br>J. S. W. Lamb, M. Rasmussen and C. S. Rodrigues (2015), §4. Duality for set-valued dynamics.</p>
-              <p><a href="https://doi.org/10.1016/j.jappmathmech.2007.12.001" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a><br>A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007), §§3–4. Extremal trajectories for escape from a well.</p>
-            </div>
-          </div>
-        </dialog>
-      </div>
-    </section>
     <section class="section feature" id="showcase" aria-labelledby="showcase-title">
       <div class="wrap">
         <div>
@@ -1281,12 +1145,6 @@ This subset is distributed under the same GUST Font License.
           <div class="prose">
             <p>How do the two red regions in our logo emerge? In <b>Reachable sets</b>, the boundary map tracks points on the boundary together with their outward normals.</p>
             <p>The second animation, <b>Invariant set</b>, shows the system just before a bifurcation. Zoom in near <i>p</i> or <i>q</i>. On each boundary, wedge-shaped corners accumulate from both sides. This two-sided cascade suggests a <b>shallow–shallow singularity</b> at the bifurcation.</p>
-          <div class="paper-links">
-            <span>Related papers</span>
-            <a href="https://arxiv.org/abs/2504.02776" target="_blank" rel="noopener noreferrer">Hénon map</a>
-            <a href="https://arxiv.org/abs/2303.01895" target="_blank" rel="noopener noreferrer">Persistence of attractors</a>
-            <a href="https://arxiv.org/abs/2012.13515" target="_blank" rel="noopener noreferrer">Planar ε-neighbourhoods</a>
-          </div>
           </div>
         </div>
         <figure class="figure" aria-label="Hénon map with bounded noise">
@@ -1363,14 +1221,29 @@ This subset is distributed under the same GUST Font License.
               <p>These are finite approximations at the parameter value reported just before the bifurcation. The stable branches are clipped to the plotting window.</p>
             </section>
             <div class="reading footnote">
+              <h3>Main reference</h3>
+              <p><a href="https://doi.org/10.1137/25M174797X" target="_blank" rel="noopener noreferrer">Bifurcations of the Hénon Map with Additive Bounded Noise</a><br>J. S. W. Lamb, M. Rasmussen and W. H. Tey (2026). <a href="https://arxiv.org/abs/2504.02776" target="_blank" rel="noopener noreferrer">arXiv version</a>, Section 4.3, Figure 13.</p>
               <h3>Related papers</h3>
-              <p><a href="https://doi.org/10.1137/25M174797X" target="_blank" rel="noopener noreferrer">Bifurcations of the Hénon Map with Additive Bounded Noise</a><br>J. S. W. Lamb, M. Rasmussen and W. H. Tey. <a href="https://arxiv.org/abs/2504.02776" target="_blank" rel="noopener noreferrer">arXiv version</a>, Section 4.3, Figure 13.</p>
               <p><a href="https://arxiv.org/abs/2303.01895" target="_blank" rel="noopener noreferrer">Smooth Persistence of Attractors for Set-Valued Dynamical Systems: A Boundary Map Approach</a><br>K. Kourliouros, J. S. W. Lamb, M. Rasmussen, W. H. Tey, K. G. Timperi and D. Turaev.</p>
               <p><a href="https://arxiv.org/abs/2012.13515" target="_blank" rel="noopener noreferrer">On Boundaries of ε-neighbourhoods of Planar Sets: Singularities, Global Structure, and Curvature</a><br>Jeroen S. W. Lamb, Martin Rasmussen and Kalle G. Timperi. See type S5 for the shallow–shallow singularity.</p>
+              <h3>PhD thesis</h3>
+              <p><a href="https://spiral.imperial.ac.uk/entities/publication/379afb15-64aa-4685-8885-cc8dde5c2b27" target="_blank" rel="noopener noreferrer">On minimal invariant sets of certain set-valued dynamical systems: a boundary map approach</a><br>Wei Hao Tey, Imperial College London (2022). The final chapter studies the Hénon map.</p>
             </div>
           </div>
         </dialog>
       </div>
+      <aside class="literature" aria-label="Hénon map references">
+        <div>
+          <h3>Main reference</h3>
+          <p class="primary"><a href="https://doi.org/10.1137/25M174797X" target="_blank" rel="noopener noreferrer">Bifurcations of the Hénon Map with Additive Bounded Noise</a></p>
+          <p class="authors">J. S. W. Lamb, M. Rasmussen and W. H. Tey (2026) · <a href="https://arxiv.org/abs/2504.02776" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+        </div>
+        <div>
+          <h3>Related papers</h3>
+          <p><a href="https://arxiv.org/abs/2303.01895" target="_blank" rel="noopener noreferrer">Smooth persistence of attractors and the boundary map</a></p><p><a href="https://arxiv.org/abs/2012.13515" target="_blank" rel="noopener noreferrer">Singularities of planar ε-neighbourhoods</a></p>
+          <p><a href="https://spiral.imperial.ac.uk/entities/publication/379afb15-64aa-4685-8885-cc8dde5c2b27" target="_blank" rel="noopener noreferrer">Wei Hao Tey’s PhD thesis</a> · Imperial College London (2022)</p>
+        </div>
+      </aside>
     </section>
     <section class="section feature tinted" id="continuous" aria-labelledby="flow-title">
       <div class="wrap">
@@ -1380,10 +1253,6 @@ This subset is distributed under the same GUST Font License.
           <div class="prose">
             <p>How does an attractor change shape when the rates of contraction vary with time but the noise bound stays fixed?</p>
             <p>In this nonautonomous system, the blue surface traces the boundary of the attractor through time. The red slice shows its shape at one instant. Compare <i>t</i> = −20 and <i>t</i> = 20. The same noise bound gives a tall, narrow section at first and a wide one later.</p>
-            <div class="flow-sources">
-              <p>Based on Example 4.13 in <a href="https://arxiv.org/abs/2604.26713" target="_blank" rel="noopener noreferrer">Invariant Sets and Boundary Systems of Nonautonomous Differential Inclusions</a> by Konstantinos Kourliouros, Iacopo P. Longo and Martin Rasmussen.</p>
-              <p>Explore the model in <a href="https://iacopolongo.github.io/boundary-engine/" target="_blank" rel="noopener noreferrer">Iacopo P. Longo’s Boundary Engine</a>.</p>
-            </div>
           </div>
         </div>
         <figure class="figure flow-figure" aria-label="A time-dependent linear system with bounded additive noise">
@@ -1432,13 +1301,217 @@ This subset is distributed under the same GUST Font License.
             <div class="equations"> <i>R</i>′(<i>s</i>) = <i>R</i>(<i>s</i>)<i>L</i>(<i>t</i> − <i>s</i>), &nbsp; <i>R</i>(0) = <i>I</i><br><i>v</i>(<i>s</i>) = <i>R</i>(<i>s</i>)<sup>T</sup><i>n</i><br><i>x</i>(<i>t</i>, <i>n</i>) = <i>ρ</i> ∫<sub>0</sub><sup><i>H</i></sup> <i>R</i>(<i>s</i>) <i>v</i>(<i>s</i>) / ‖<i>v</i>(<i>s</i>)‖ d<i>s</i></div>
             <p>The animation uses 401 sections spaced 0.1 time units apart. We computed them using fourth-order Runge–Kutta integration and Simpson’s rule with step 0.0025.</p>
             <div class="reading footnote">
-              <h3>Paper and interactive model</h3>
-              <p><a href="https://arxiv.org/pdf/2604.26713#page=21" target="_blank" rel="noopener noreferrer">Invariant Sets and Boundary Systems of Nonautonomous Differential Inclusions</a><br>K. Kourliouros, I. P. Longo and M. Rasmussen. Example 4.13 and Figure 1.</p>
+              <h3>Main reference</h3>
+              <p><a href="https://arxiv.org/pdf/2604.26713#page=21" target="_blank" rel="noopener noreferrer">Invariant Sets and Boundary Systems of Nonautonomous Differential Inclusions</a><br>K. Kourliouros, I. P. Longo and M. Rasmussen (2026). Example 4.13 and Figure 1.</p>
+              <h3>Related paper</h3>
+              <p><a href="https://arxiv.org/abs/2310.03437" target="_blank" rel="noopener noreferrer">Attractors of Linear Maps with Bounded Noise</a><br>J. S. W. Lamb, M. Rasmussen and W. H. Tey consider a discrete-time linear system.</p>
+              <h3>Interactive model</h3>
               <p>This animation uses the model and default parameters from <a href="https://iacopolongo.github.io/boundary-engine/" target="_blank" rel="noopener noreferrer">Iacopo P. Longo’s Boundary Engine</a>. Select Example 4.13 there to explore other values.</p>
             </div>
           </div>
         </dialog>
       </div>
+      <aside class="literature" aria-label="Moving attractor references">
+        <div>
+          <h3>Main reference</h3>
+          <p class="primary"><a href="https://arxiv.org/abs/2604.26713" target="_blank" rel="noopener noreferrer">Invariant Sets and Boundary Systems of Nonautonomous Differential Inclusions</a></p>
+          <p class="authors">K. Kourliouros, I. P. Longo and M. Rasmussen (2026) · <a href="https://arxiv.org/pdf/2604.26713#page=21" target="_blank" rel="noopener noreferrer">Example 4.13</a></p>
+        </div>
+        <div>
+          <h3>Related paper</h3>
+          <p><a href="https://arxiv.org/abs/2310.03437" target="_blank" rel="noopener noreferrer">Attractors of Linear Maps with Bounded Noise</a></p>
+          <p>Interactive model in <a href="https://iacopolongo.github.io/boundary-engine/" target="_blank" rel="noopener noreferrer">Iacopo P. Longo’s Boundary Engine</a></p>
+        </div>
+      </aside>
+    </section>
+  <section class="section" id="basins" aria-labelledby="basin-title">
+    <div class="wrap workshop-idea">
+      <p class="eyebrow">Workshop idea · Duffing oscillator</p>
+      <p>Akhmetzhanov, Melikyan and Fradkov studied escape from a potential well under a bounded force. Can we use the boundary differential equation to see how the basins change as the force bound grows, and when a trajectory can cross from one well to the other?</p>
+    </div>
+    <div class="wrap basins-layout">
+      <div class="basin-intro">
+        <h2 id="basin-title">Duffing basins of attraction</h2>
+        <p>Can a small force change which well the ball settles in? Click the plot to launch trajectories. Compare <b>ε = 0</b> with <b>ε = 0.01</b> at the same point.</p>
+        <div class="noise-label"><label for="b-e">Noise bound <i>ε</i></label><output for="b-e" id="b-e-value">0.01</output></div>
+        <input type="range" min="0" max="0.03" step="0.001" value="0.01" id="b-e">
+        <div class="b-presets" role="group" aria-label="Set the noise bound">
+          <button data-eps="0">0</button><button data-eps="0.005">0.005</button><button data-eps="0.01" aria-pressed="true">0.01</button><button data-eps="0.02">0.02</button><button data-eps="0.03">0.03</button>
+        </div>
+      </div>
+      <figure class="basin-preview" aria-labelledby="basin-title">
+        <div class="b-top">
+          <div class="basin-key">
+            <span><i class="b-left"></i>Left well</span>
+            <span><i class="b-right"></i>Right well</span>
+            <span id="b-gap-key"><i class="b-gap"></i>Uncertain</span>
+          </div>
+          <select id="b-zoom" aria-label="Phase plane view"><option>Standard view</option><option>Near the wells</option><option>Wider view</option></select>
+        </div>
+        <canvas id="b-plot" tabindex="0" role="img" aria-label="Duffing basins in position and velocity" aria-describedby="b-key-help b-summary"></canvas>
+        <p class="sr-only" id="b-key-help">Click to start trajectories, or move the initial point using the arrow keys and press Enter. Hold Shift for smaller steps.</p>
+        <figcaption>
+          <div class="b-info"><span id="b-coords"></span><span id="b-summary" role="status"></span></div>
+          <div class="b-row b-controls">
+            <button id="b-play" class="motion" type="button" aria-label="Play trajectories">
+              <svg class="pause" viewBox="0 0 16 16" aria-hidden="true" hidden><rect x="3.8" y="3" width="2.8" height="10" rx=".7"/><rect x="9.4" y="3" width="2.8" height="10" rx=".7"/></svg>
+              <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.9v10.2L13 8Z"/></svg>
+            </button>
+            <input type="range" min="0" max="2400" step="1" id="b-time" value="2400" aria-label="Trajectory time">
+            <output id="b-clock" for="b-time">t = 40</output>
+            <button type="button" id="b-new" class="text-action">New paths</button>
+            <button type="button" id="b-clear" class="text-action">Basins only</button>
+          </div>
+          <div class="b-row b-compare">
+            <label id="b-zero-wrap"><input type="checkbox" id="b-zero" checked> <span class="b-dashed"></span> Zero-noise boundary</label>
+            <button id="b-open" class="explain" type="button" aria-haspopup="dialog">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="basin-example">
+        <div class="b-slice-label">Start at <i>x</i>₀ = −1 and choose a velocity <i>v</i>₀</div>
+        <div class="b-presets b-start" role="group" aria-label="Initial velocity at position minus one">
+          <button data-vel="0.8">0.80</button><button data-vel="0.85" aria-pressed="true">0.85</button><button data-vel="edge" title="Start on the deterministic stable manifold">Boundary</button><button data-vel="1">1.00</button><button data-vel="1.5">1.50</button>
+        </div>
+        <p id="b-cut"></p>
+        <div class="b-strip-wrap">
+          <div class="b-strip" id="b-strip"><span id="b-pin"></span></div>
+          <input id="b-v" type="range" min="0.8" step="0.0001" max="0.91" value="0.85" aria-label="Fine adjustment of velocity at position minus one">
+        </div>
+        <div class="b-ruler"><span>0.80</span><span>0.91</span></div>
+        <p id="b-change"></p>
+      </div>
+    </div>
+    <dialog id="b-note" aria-labelledby="b-heading"><div class="math-inner">
+      <button type="button" id="b-close" aria-label="Close basin model"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+      <p class="eyebrow">Duffing oscillator</p>
+      <h2 id="b-heading">How the basins change</h2>
+      <p>Each point gives the initial position <i>x</i> and velocity <i>v</i>. The white circle marks the chosen point. A purple line highlights one path. The diamond marks the unforced saddle.</p>
+      <div class="equations">ẋ = <i>v</i> &nbsp;&nbsp; <i>v</i>̇ = <i>x</i> − <i>x</i>³ − 0.23<i>v</i> + <i>u</i>(<i>t</i>)<br>|<i>u</i>(<i>t</i>)| ≤ <i>ε</i></div>
+      <h3>Two basins and a boundary</h3>
+      <p>At zero noise, the blue and orange basins lead to (−1, 0) and (1, 0). Every point on the dark curve tends to (0, 0). This curve is the stable manifold of the saddle. We trace it backwards so that numerical errors do not push the trajectory into a well.</p>
+      <p>With bounded noise the two equilibria give way to small minimal invariant sets. The coloured basins approximate the initial states from which <b>every</b> admissible force leads towards the corresponding set. Inside the pale band, the outcome can depend on the forcing. At an edge, a special forcing can keep a trajectory on the basin boundary. The dashed line marks the original stable manifold.</p>
+      <h3>Computing the edges</h3>
+      <p>For the left basin, we find the saddle (<i>s</i>, 0) near the origin for <i>u</i> = +<i>ε</i> by solving <i>s</i> − <i>s</i>³ + <i>ε</i> = 0. We follow both stable branches backwards. The extremal force maximises the normal velocity, so <i>u</i> = <i>ε</i> sgn(<i>p</i><sub>v</sub>) for the normal covector <i>p</i>.</p>
+      <p>Along the stationary boundary the Hamiltonian vanishes. The force switches at successive turning points where <i>v</i> = 0. We compute the switching times in advance and integrate each arc with fourth-order Runge–Kutta. Reflection through the origin gives the right basin. Only the visible part of each branch is shown.</p>
+      <p>The small strip shows a cut at <i>x</i> = −1 near the first positive velocity threshold. Drag the marker to change the initial velocity. The dashed tick marks the deterministic threshold. The areas refer to the standard window, −2.35 ≤ <i>x</i> ≤ 2.35 and −2.55 ≤ <i>v</i> ≤ 2.55.</p>
+      <h3>Random trajectories</h3>
+      <p>At positive noise, each click launches 96 independent samples of reflected Brownian forcing on [−<i>ε</i>, <i>ε</i>]. The force is sampled every 1/60 time unit, interpolated linearly and integrated in the differential equation using fourth-order Runge–Kutta. Changing <i>ε</i> reuses the same normalised samples. <b>New paths</b> draws fresh ones.</p>
+      <p>The counts give the side of <i>x</i> = 0 at time 40. Even when all sample paths end on the same side, other admissible forces may give a different outcome. The shading comes from the boundary equations.</p>
+      <p>Compare the <a href="index.html#experiment-title">random paths on the workshop homepage</a> or explore the <a href="#duffing">invariant sets at larger noise bounds</a>.</p>
+      <div class="reading footnote">
+              <h3>Main reference</h3>
+              <p><a href="https://doi.org/10.1016/j.jappmathmech.2007.12.001" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a><br>A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007). <i>Journal of Applied Mathematics and Mechanics</i> 71, 809–818.</p>
+              <p>In <a href="https://www.sciencedirect.com/science/article/pii/S002189280700144X" target="_blank" rel="noopener noreferrer">§4</a>, the authors use velocity-gradient control to study escape from the left well. We use the same form of bounded additive force in the acceleration. The damping coefficient is 0.23 here and 0.25 in their Figure 5.</p>
+              <h3>Related paper</h3>
+              <p><a href="https://doi.org/10.3934/dcds.2012.32.2997" target="_blank" rel="noopener noreferrer">The Hopf bifurcation with bounded noise</a><br>R. T. Botts, A. J. Homburg and T. R. Young (2012). We adapted the reflected noise on the unit disk in <a href="https://arxiv.org/pdf/1108.4053#page=9" target="_blank" rel="noopener noreferrer">§4.2, equation (21)</a> to a one-dimensional force.</p>
+            </div>
+    </div></dialog>
+      <aside class="literature" aria-label="Duffing basins references">
+        <div>
+          <h3>Main reference</h3>
+          <p class="primary"><a href="https://www.sciencedirect.com/science/article/pii/S002189280700144X" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a></p>
+          <p class="authors">A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007) · §4</p>
+        </div>
+        <div>
+          <h3>Related paper</h3>
+          <p><a href="https://doi.org/10.3934/dcds.2012.32.2997" target="_blank" rel="noopener noreferrer">The Hopf bifurcation with bounded noise</a></p>
+          <p class="authors">Botts, Homburg and Young (2012) · <a href="https://arxiv.org/pdf/1108.4053#page=9" target="_blank" rel="noopener noreferrer">Reflected noise in §4.2</a></p>
+        </div>
+      </aside>
+  </section>
+    <section class="section feature tinted" id="duffing" aria-labelledby="duffing-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow"><span>Workshop idea · Duffing invariant sets</span></p>
+          <h2 id="duffing-title">Can the two wells communicate?</h2>
+          <div class="prose">
+            <p>Start at rest at the bottom of a well. Where can the ball go if the force can vary in any way within the bound <i>ε</i>? We use the boundary differential equation to trace the limits of this motion.</p>
+            <p>The <b class="duff-red">minimal invariant set</b> contains the positions and velocities reachable from the equilibrium, including their limits. The <b class="duff-blue">dual repeller</b> lies outside the basin of attraction. From a point in the white gap, every allowed forcing brings the motion towards the red set.</p>
+            <p>Compare <button type="button" class="text-action d-preset" data-e="0.08">0.08</button>, <button type="button" class="text-action d-preset" data-e="0.1115">0.1115</button> and <button type="button" class="text-action d-preset" data-e="0.112">0.112</button>. The red and blue boundaries approach each other. Then a single red region spans both wells. Try <button type="button" class="text-action d-preset" data-e="1.2">1.20</button> with <b>Random paths</b> to see crossings.</p>
+          </div>
+        </div>
+        <figure class="duff-figure" aria-labelledby="duffing-title">
+          <div class="duff-head">
+            <div class="view-pick" role="group" aria-label="Duffing animation">
+              <button type="button" class="view-choice" aria-pressed="true" id="d-boundaries">Boundaries</button>
+              <button type="button" class="view-choice" aria-pressed="false" id="d-random">Random paths</button>
+            </div>
+            <div class="options" role="group" aria-label="Choose the starting well and its associated dual">
+              <button type="button" data-well="both" aria-pressed="true">Both wells</button>
+              <button type="button" data-well="left" aria-pressed="false">Left</button>
+              <button type="button" data-well="right" aria-pressed="false">Right</button>
+            </div>
+          </div>
+          <canvas id="d-canvas" width="1536" height="1032" role="img" aria-label="Numerical invariant regions in position and velocity for the forced Duffing oscillator"></canvas>
+          <figcaption>
+            <div class="duff-areas">
+              <span>Area in view</span>
+              <span class="duff-red"><i aria-hidden="true"></i><span id="d-m-label">Minimal sets</span> <b id="d-ma"></b></span>
+              <span class="duff-blue"><i aria-hidden="true"></i>Dual repeller <b id="d-ra"></b></span>
+            </div>
+            <div class="art-control duff-controls">
+              <button type="button" class="motion" id="d-run" aria-label="Pause boundary animation">
+                <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".7"/><rect x="9.4" y="3" width="2.6" height="10" rx=".7"/></svg>
+                <svg class="play" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4.5 2.9v10.2L13 8Z"/></svg>
+              </button>
+              <label for="d-index"><i>ε</i> = <output id="d-e" for="d-index">0.08</output></label>
+              <input id="d-index" type="range" min="0" max="12" value="0" step="1" aria-label="Force bound, 13 computed values" aria-valuetext="0.08">
+              <button type="button" id="d-open" class="explain" aria-haspopup="dialog">Model <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m-.1-10h.2"/></svg></button>
+            </div>
+            <p id="d-status" aria-live="polite"></p>
+          </figcaption>
+        </figure>
+        <dialog id="d-note" aria-labelledby="d-heading">
+          <div class="math-inner">
+            <button type="button" class="d-close" id="d-close" aria-label="Close Duffing boundary model"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+            <p class="eyebrow">Duffing oscillator · Continuous time</p>
+            <h2 id="d-heading">Following the boundaries</h2>
+            <p id="d-summary" class="params"></p>
+            <p>The force acts only on the acceleration. To compute the sets we allow every measurable force with |<i>u</i>(<i>t</i>)| ≤ <i>ε</i>. The two unforced stable equilibria are (−1, 0) and (1, 0).</p>
+            <div class="equations"><i>x&#x307;</i> = <i>v</i> &nbsp; &nbsp; <i>v&#x307;</i> = <i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i> + <i>u</i></div>
+            <h3>Which set is the dual of which?</h3>
+            <p>At small bounds, <b>Both wells</b> selects the union <i>M</i> of two minimal invariant sets. Select <b>Left</b> or <b>Right</b> to study just one. In that case, the opposite well also belongs to the dual repeller.</p>
+            <p>The basin <i>B</i>(<i>M</i>) consists of states whose entire reachable set approaches <i>M</i>. The dual repeller <i>M</i><sup>*</sup> is the complement of this open basin, including its boundary. A point in blue can have a trajectory that avoids capture. A random trajectory from that point may still enter the basin.</p>
+            <p>The red area is the area of the selected set or union. The blue area counts only the part of the dual repeller in the displayed window. Its outer frame is a plotting limit. The axes expand for <i>ε</i> ≥ 0.50.</p>
+            <h3>The boundary differential equation</h3>
+            <p>Let <i>p</i> = (<i>p</i><sub>x</sub>, <i>p</i><sub>v</sub>) be a nonzero normal covector. It points out of the red set or into the blue set. Maximising the normal velocity gives the Hamiltonian</p>
+            <div class="equations"><i>H</i> = <i>p</i><sub>x</sub><i>v</i> + <i>p</i><sub>v</sub>(<i>x</i> − <i>x</i><sup>3</sup> − 0.23<i>v</i>) + <i>ε</i>|<i>p</i><sub>v</sub>|.</div>
+            <p>On a regular stationary boundary, <i>H</i> = 0. We integrate the state equations together with the adjoint equations</p>
+            <div class="equations"><i>p&#x307;</i><sub>x</sub> = (3<i>x</i><sup>2</sup> − 1)<i>p</i><sub>v</sub><br><i>p&#x307;</i><sub>v</sub> = −<i>p</i><sub>x</sub> + 0.23<i>p</i><sub>v</sub><br><i>u</i> = <i>ε</i> sgn(<i>p</i><sub>v</sub>) &nbsp; for <i>p</i><sub>v</sub> ≠ 0.</div>
+            <p>At a transverse zero of <i>p</i><sub>v</sub>, the force switches sign. Writing the unit normal as (cos <i>θ</i>, sin <i>θ</i>) gives the equation used here.</p>
+            <div class="equations"><i>θ&#x307;</i> = (1 − 3<i>x</i><sup>2</sup>) sin<sup>2</sup> <i>θ</i> − cos<sup>2</sup> <i>θ</i><br>+ 0.23 sin <i>θ</i> cos <i>θ</i></div>
+            <h3>Finding the closed regions</h3>
+            <p>We start at a right turn (<i>r</i>, 0), follow −<i>ε</i> to the left turn, then +<i>ε</i> to the next right turn <i>P</i><sub>ε</sub>(<i>r</i>). A fixed point closes the orbit. The inner cycle bounds a minimal region. When a second, unstable cycle surrounds it, we trace that cycle backwards to obtain the basin boundary.</p>
+            <p>For the presets from 0.08 to 0.11, the left basin has a corner. We integrate the two stable branches of the saddle for <i>u</i> = +<i>ε</i> backwards, switching force at the left turn on one branch. We stop at their first meeting. The right basin follows by the symmetry (<i>x</i>, <i>v</i>) ↦ (−<i>x</i>, −<i>v</i>).</p>
+            <p>Solving <i>P</i><sub>ε</sub>(<i>r</i>) = <i>r</i> and <i>P</i>′<sub>ε</sub>(<i>r</i>) = 1 gives a numerical fold near <i>ε</i> = 0.111699. At the larger bounds shown, a single extremal cycle surrounds both wells. These are numerical approximations. The fold calculation alone does not prove a global escape threshold.</p>
+            <p>For each of the 13 bounds, we computed the turning points, travel times and intersections by numerical shooting. The page integrates the boundary equations on each smooth arc by fourth-order Runge–Kutta with steps at most 0.001. The moving arrows show normals and travel at a visual pace along the curves.</p>
+            <h3>Random paths</h3>
+            <p>The 96 trajectories use the same reflected noise samples as the <a href="index.html#experiment-title" id="d-hero-link">opening simulation</a>, starting at rest in the selected well or split equally between the wells. Each run lasts 20 time units. The shaded areas come from the boundary equations. A finite sample may explore only a fraction of them.</p>
+            <div class="reading footnote">
+              <h3>Main reference</h3>
+              <p><a href="https://doi.org/10.1016/j.jappmathmech.2007.12.001" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a><br>A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007). <i>Journal of Applied Mathematics and Mechanics</i> 71, 809–818.</p>
+              <p>In <a href="https://www.sciencedirect.com/science/article/pii/S002189280700144X" target="_blank" rel="noopener noreferrer">§4</a>, the authors use velocity-gradient control to study escape from the left well. We use the same form of bounded additive force in the acceleration. The damping coefficient is 0.23 here and 0.25 in their Figure 5.</p>
+              <p>Here we explore a different question. How do the minimal invariant sets and their dual repellers change near the escape threshold? The boundary calculations shown here are a numerical experiment for the workshop.</p>
+              <h3>Related papers</h3>
+              <p><a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Hard bifurcations in dynamical systems with bounded random perturbations</a><br>A. J. Homburg and T. Young (2006). Bounded noise and changes in stationary supports.</p>
+              <p><a href="https://arxiv.org/pdf/1105.5018#page=6" target="_blank" rel="noopener noreferrer">Topological bifurcations of minimal invariant sets for set-valued dynamical systems</a><br>J. S. W. Lamb, M. Rasmussen and C. S. Rodrigues (2015), §4. Duality for set-valued dynamics.</p>
+            </div>
+          </div>
+        </dialog>
+      </div>
+      <aside class="literature" aria-label="Duffing invariant sets references">
+        <div>
+          <h3>Main reference</h3>
+          <p class="primary"><a href="https://www.sciencedirect.com/science/article/pii/S002189280700144X" target="_blank" rel="noopener noreferrer">The optimality of the velocity-gradient method in the problem of controlling the escape from a potential well</a></p>
+          <p class="authors">A. R. Akhmetzhanov, A. A. Melikyan and A. L. Fradkov (2007) · §§3–4</p>
+        </div>
+        <div>
+          <h3>Related papers</h3>
+          <p><a href="https://doi.org/10.1070/RD2006v011n02ABEH000348" target="_blank" rel="noopener noreferrer">Hard bifurcations in dynamical systems with bounded random perturbations</a></p><p><a href="https://arxiv.org/abs/1105.5018" target="_blank" rel="noopener noreferrer">Topological bifurcations of minimal invariant sets for set-valued dynamical systems</a></p>
+          
+        </div>
+      </aside>
     </section>
   </main>
   <footer class="footer">
